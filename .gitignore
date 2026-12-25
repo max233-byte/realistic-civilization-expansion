@@ -1,0 +1,13 @@
+# Local game binaries, test data, generated artifacts, credentials
+work/
+QA/
+*.dll
+*.exe
+*.pdb
+*.log
+*.bak
+*.zip
+*.gz
+*.nupkg
+*.user
+.env

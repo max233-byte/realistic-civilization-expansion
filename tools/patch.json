@@ -1,0 +1,4633 @@
+[
+  {
+    "method": "System.Int32 BonusManager::GatherNonTempBonusPoints(Nation)",
+    "code": [
+      {
+        "copy": 0,
+        "count": 6
+      },
+      {
+        "copy": 6,
+        "target": 15
+      },
+      {
+        "copy": 7,
+        "count": 10
+      },
+      {
+        "copy": 17,
+        "target": 7
+      },
+      {
+        "copy": 18,
+        "target": 23
+      },
+      {
+        "copy": 19,
+        "count": 10
+      },
+      {
+        "op": "ldarg.1",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Int32 Population::Collect(System.Int32,Nation)"
+      },
+      {
+        "copy": 29
+      }
+    ],
+    "eh": [
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 6,
+        "TryEnd": 19,
+        "HandlerStart": 19,
+        "HandlerEnd": 23,
+        "FilterStart": -1
+      }
+    ],
+    "init": true,
+    "max": 2,
+    "oldCount": 30
+  },
+  {
+    "method": "System.Void NationLogic::Move()",
+    "code": [
+      {
+        "copy": 0,
+        "count": 3
+      },
+      {
+        "copy": 3,
+        "target": 7
+      },
+      {
+        "copy": 4,
+        "count": 6
+      },
+      {
+        "copy": 10,
+        "target": 77
+      },
+      {
+        "copy": 11,
+        "count": 3
+      },
+      {
+        "copy": 14,
+        "target": 77
+      },
+      {
+        "copy": 15,
+        "count": 4
+      },
+      {
+        "copy": 19,
+        "target": 77
+      },
+      {
+        "copy": 20,
+        "count": 7
+      },
+      {
+        "copy": 27,
+        "target": 77
+      },
+      {
+        "copy": 28,
+        "count": 3
+      },
+      {
+        "copy": 31,
+        "target": 77
+      },
+      {
+        "copy": 32,
+        "count": 9
+      },
+      {
+        "copy": 41,
+        "target": 77
+      },
+      {
+        "copy": 42,
+        "count": 21
+      },
+      {
+        "copy": 63,
+        "target": 66
+      },
+      {
+        "copy": 64,
+        "count": 16
+      },
+      {
+        "copy": 80,
+        "target": 93
+      },
+      {
+        "copy": 81,
+        "count": 3
+      },
+      {
+        "copy": 84,
+        "target": 93
+      },
+      {
+        "copy": 85,
+        "count": 5
+      },
+      {
+        "copy": 90,
+        "target": 93
+      },
+      {
+        "copy": 91,
+        "count": 5
+      },
+      {
+        "copy": 96,
+        "target": 171
+      },
+      {
+        "copy": 97,
+        "count": 3
+      },
+      {
+        "copy": 100,
+        "target": 171
+      },
+      {
+        "copy": 101,
+        "count": 2
+      },
+      {
+        "copy": 103,
+        "target": 114
+      },
+      {
+        "copy": 104,
+        "count": 12
+      },
+      {
+        "copy": 116,
+        "target": 118
+      },
+      {
+        "copy": 117,
+        "count": 3
+      },
+      {
+        "copy": 120,
+        "target": 127
+      },
+      {
+        "copy": 121,
+        "count": 8
+      },
+      {
+        "copy": 129,
+        "target": 137
+      },
+      {
+        "copy": 130,
+        "count": 5
+      },
+      {
+        "copy": 135,
+        "target": 137
+      },
+      {
+        "copy": 136,
+        "count": 3
+      },
+      {
+        "copy": 139,
+        "target": 141
+      },
+      {
+        "copy": 140,
+        "count": 7
+      },
+      {
+        "copy": 147,
+        "target": 149
+      },
+      {
+        "copy": 148,
+        "count": 10
+      },
+      {
+        "copy": 158,
+        "target": 171
+      },
+      {
+        "copy": 159,
+        "count": 4
+      },
+      {
+        "copy": 163,
+        "target": 171
+      },
+      {
+        "copy": 164,
+        "count": 6
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Void ConflictBalance::TryWar(Events,Nation,Nation,System.Boolean,System.Boolean)"
+      },
+      {
+        "copy": 171
+      }
+    ],
+    "eh": [],
+    "init": true,
+    "max": 5,
+    "oldCount": 172
+  },
+  {
+    "method": "System.Void Inputs::OnLeftTap(UnityEngine.InputSystem.InputAction/CallbackContext)",
+    "code": [
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Boolean WorldRankPanel::IsOpen()"
+      },
+      {
+        "op": "brfalse",
+        "k": "Instruction",
+        "v": 3
+      },
+      {
+        "op": "ret",
+        "k": "None",
+        "v": null
+      },
+      {
+        "copy": 0,
+        "count": 7
+      }
+    ],
+    "eh": [],
+    "init": false,
+    "max": 8,
+    "oldCount": 7
+  },
+  {
+    "method": "System.Void BonusManager::CheckNationBonuses(Nation)",
+    "code": [
+      {
+        "copy": 0,
+        "count": 5
+      },
+      {
+        "op": "ldarg.1",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Int32 Economy::NetCosts(Nation)"
+      },
+      {
+        "copy": 6,
+        "count": 21
+      },
+      {
+        "copy": 27,
+        "target": 64
+      },
+      {
+        "copy": 28,
+        "count": 7
+      },
+      {
+        "copy": 35,
+        "target": 64
+      },
+      {
+        "copy": 36,
+        "count": 29
+      },
+      {
+        "copy": 65,
+        "target": 29
+      },
+      {
+        "copy": 66,
+        "target": 72
+      },
+      {
+        "copy": 67,
+        "count": 6
+      },
+      {
+        "copy": 73,
+        "target": 118
+      },
+      {
+        "copy": 74,
+        "count": 10
+      },
+      {
+        "copy": 84,
+        "target": 114
+      },
+      {
+        "copy": 85,
+        "count": 37
+      },
+      {
+        "copy": 122,
+        "target": 75
+      },
+      {
+        "copy": 123,
+        "count": 9
+      },
+      {
+        "copy": 132,
+        "target": 143
+      },
+      {
+        "copy": 133,
+        "count": 12
+      },
+      {
+        "copy": 145,
+        "target": 186
+      },
+      {
+        "copy": 146,
+        "count": 7
+      },
+      {
+        "copy": 153,
+        "target": 186
+      },
+      {
+        "copy": 154,
+        "count": 20
+      },
+      {
+        "copy": 174,
+        "target": 181
+      },
+      {
+        "copy": 175,
+        "count": 12
+      },
+      {
+        "copy": 187,
+        "target": 147
+      },
+      {
+        "copy": 188,
+        "target": 195
+      },
+      {
+        "copy": 189
+      },
+      {
+        "copy": 190,
+        "target": 194
+      },
+      {
+        "copy": 191,
+        "count": 13
+      },
+      {
+        "copy": 204,
+        "target": 211
+      },
+      {
+        "copy": 205,
+        "count": 10
+      }
+    ],
+    "eh": [
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 28,
+        "TryEnd": 68,
+        "HandlerStart": 68,
+        "HandlerEnd": 72,
+        "FilterStart": -1
+      },
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 146,
+        "TryEnd": 190,
+        "HandlerStart": 190,
+        "HandlerEnd": 195,
+        "FilterStart": -1
+      }
+    ],
+    "init": true,
+    "max": 5,
+    "oldCount": 215
+  },
+  {
+    "method": "GameData FileDataHandler::LoadFile(System.String)",
+    "code": [
+      {
+        "copy": 0,
+        "count": 4
+      },
+      {
+        "copy": 4,
+        "target": 45
+      },
+      {
+        "copy": 5,
+        "count": 12
+      },
+      {
+        "copy": 17,
+        "target": 23
+      },
+      {
+        "copy": 18
+      },
+      {
+        "copy": 19,
+        "target": 22
+      },
+      {
+        "copy": 20,
+        "count": 3
+      },
+      {
+        "copy": 23,
+        "target": 29
+      },
+      {
+        "copy": 24
+      },
+      {
+        "copy": 25,
+        "target": 28
+      },
+      {
+        "copy": 26,
+        "count": 5
+      },
+      {
+        "op": "ldloc.1",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "GameData MilitaryState::Read(GameData,System.String)"
+      },
+      {
+        "copy": 31,
+        "count": 3
+      },
+      {
+        "copy": 34,
+        "target": 45
+      },
+      {
+        "copy": 35,
+        "count": 7
+      },
+      {
+        "copy": 42,
+        "target": 45
+      },
+      {
+        "copy": 43,
+        "count": 2
+      }
+    ],
+    "eh": [
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 14,
+        "TryEnd": 18,
+        "HandlerStart": 18,
+        "HandlerEnd": 23,
+        "FilterStart": -1
+      },
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 11,
+        "TryEnd": 24,
+        "HandlerStart": 24,
+        "HandlerEnd": 29,
+        "FilterStart": -1
+      },
+      {
+        "type": "Catch",
+        "catch": "System.Exception",
+        "TryStart": 5,
+        "TryEnd": 37,
+        "HandlerStart": 37,
+        "HandlerEnd": 45,
+        "FilterStart": -1
+      }
+    ],
+    "init": true,
+    "max": 4,
+    "oldCount": 45
+  },
+  {
+    "method": "System.Void LandTile::set_owner(Nation)",
+    "code": [
+      {
+        "copy": 0,
+        "count": 3
+      },
+      {
+        "copy": 3,
+        "target": 5
+      },
+      {
+        "copy": 4,
+        "count": 3
+      },
+      {
+        "copy": 7,
+        "target": 33
+      },
+      {
+        "copy": 8,
+        "count": 2
+      },
+      {
+        "copy": 10,
+        "target": 33
+      },
+      {
+        "copy": 11,
+        "count": 15
+      },
+      {
+        "copy": 26,
+        "target": 33
+      },
+      {
+        "copy": 27,
+        "count": 7
+      },
+      {
+        "copy": 34,
+        "target": 59
+      },
+      {
+        "copy": 35,
+        "count": 2
+      },
+      {
+        "copy": 37,
+        "target": 56
+      },
+      {
+        "copy": 38,
+        "count": 28
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Void Population::Transfer(LandTile,Nation)"
+      },
+      {
+        "op": "ldarg.0",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "ldarg.1",
+        "k": "None",
+        "v": null
+      },
+      {
+        "copy": 66,
+        "count": 4
+      },
+      {
+        "copy": 70,
+        "target": 76
+      },
+      {
+        "copy": 71,
+        "count": 4
+      }
+    ],
+    "eh": [],
+    "init": true,
+    "max": 3,
+    "oldCount": 75
+  },
+  {
+    "method": "System.Void Nation::.ctor(NationBase)",
+    "code": [
+      {
+        "copy": 0,
+        "count": 182
+      },
+      {
+        "op": "ldarg.0",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "ldarg.1",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Void MilitaryState::CopyArmy(NationBase,NationBase)"
+      },
+      {
+        "copy": 182
+      }
+    ],
+    "eh": [],
+    "init": true,
+    "max": 3,
+    "oldCount": 183
+  },
+  {
+    "method": "GameData GameData::DeepCopy()",
+    "code": [
+      {
+        "copy": 0,
+        "count": 38
+      },
+      {
+        "copy": 38,
+        "target": 42
+      },
+      {
+        "copy": 39,
+        "count": 2
+      },
+      {
+        "copy": 41,
+        "target": 53
+      },
+      {
+        "copy": 42,
+        "count": 2
+      },
+      {
+        "copy": 44,
+        "target": 51
+      },
+      {
+        "copy": 45,
+        "count": 13
+      },
+      {
+        "copy": 58,
+        "target": 62
+      },
+      {
+        "copy": 59,
+        "count": 2
+      },
+      {
+        "copy": 61,
+        "target": 73
+      },
+      {
+        "copy": 62,
+        "count": 2
+      },
+      {
+        "copy": 64,
+        "target": 71
+      },
+      {
+        "copy": 65,
+        "count": 13
+      },
+      {
+        "copy": 78,
+        "target": 82
+      },
+      {
+        "copy": 79,
+        "count": 2
+      },
+      {
+        "copy": 81,
+        "target": 93
+      },
+      {
+        "copy": 82,
+        "count": 2
+      },
+      {
+        "copy": 84,
+        "target": 91
+      },
+      {
+        "copy": 85,
+        "count": 13
+      },
+      {
+        "copy": 98,
+        "target": 102
+      },
+      {
+        "copy": 99,
+        "count": 2
+      },
+      {
+        "copy": 101,
+        "target": 113
+      },
+      {
+        "copy": 102,
+        "count": 2
+      },
+      {
+        "copy": 104,
+        "target": 111
+      },
+      {
+        "copy": 105,
+        "count": 13
+      },
+      {
+        "copy": 118,
+        "target": 122
+      },
+      {
+        "copy": 119,
+        "count": 2
+      },
+      {
+        "copy": 121,
+        "target": 123
+      },
+      {
+        "copy": 122,
+        "count": 6
+      },
+      {
+        "copy": 128,
+        "target": 132
+      },
+      {
+        "copy": 129,
+        "count": 2
+      },
+      {
+        "copy": 131,
+        "target": 133
+      },
+      {
+        "copy": 132,
+        "count": 6
+      },
+      {
+        "copy": 138,
+        "target": 142
+      },
+      {
+        "copy": 139,
+        "count": 2
+      },
+      {
+        "copy": 141,
+        "target": 153
+      },
+      {
+        "copy": 142,
+        "count": 2
+      },
+      {
+        "copy": 144,
+        "target": 151
+      },
+      {
+        "copy": 145,
+        "count": 24
+      },
+      {
+        "op": "dup",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "ldarg.0",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Void Demography::Copy(GameData,GameData)"
+      },
+      {
+        "copy": 169
+      }
+    ],
+    "eh": [],
+    "init": true,
+    "max": 5,
+    "oldCount": 170
+  },
+  {
+    "method": "System.Void Inputs::OnLeftStarted(UnityEngine.InputSystem.InputAction/CallbackContext)",
+    "code": [
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Boolean WorldRankPanel::IsOpen()"
+      },
+      {
+        "op": "brfalse",
+        "k": "Instruction",
+        "v": 3
+      },
+      {
+        "op": "ret",
+        "k": "None",
+        "v": null
+      },
+      {
+        "copy": 0,
+        "count": 2
+      },
+      {
+        "copy": 2,
+        "target": 11
+      },
+      {
+        "copy": 3,
+        "count": 8
+      },
+      {
+        "copy": 11,
+        "target": 24
+      },
+      {
+        "copy": 12,
+        "count": 11
+      },
+      {
+        "copy": 23,
+        "target": 42
+      },
+      {
+        "copy": 24,
+        "count": 3
+      },
+      {
+        "copy": 27,
+        "target": 42
+      },
+      {
+        "copy": 28,
+        "count": 7
+      },
+      {
+        "copy": 35,
+        "target": 42
+      },
+      {
+        "copy": 36,
+        "count": 5
+      },
+      {
+        "copy": 41,
+        "target": 54
+      },
+      {
+        "copy": 42,
+        "count": 2
+      },
+      {
+        "copy": 44,
+        "target": 54
+      },
+      {
+        "copy": 45,
+        "count": 3
+      },
+      {
+        "copy": 48,
+        "target": 54
+      },
+      {
+        "copy": 49,
+        "count": 3
+      }
+    ],
+    "eh": [],
+    "init": true,
+    "max": 4,
+    "oldCount": 52
+  },
+  {
+    "method": "System.Void Map::CreateMapFromGameData()",
+    "code": [
+      {
+        "copy": 0,
+        "count": 8
+      },
+      {
+        "copy": 8,
+        "target": 14
+      },
+      {
+        "copy": 9,
+        "count": 9
+      },
+      {
+        "copy": 18,
+        "target": 22
+      },
+      {
+        "copy": 19,
+        "count": 13
+      },
+      {
+        "copy": 32,
+        "target": 39
+      },
+      {
+        "copy": 33,
+        "count": 50
+      },
+      {
+        "copy": 83,
+        "target": 155
+      },
+      {
+        "copy": 84,
+        "count": 2
+      },
+      {
+        "copy": 86,
+        "target": 147
+      },
+      {
+        "copy": 87,
+        "count": 5
+      },
+      {
+        "copy": 92,
+        "target": 118
+      },
+      {
+        "copy": 93,
+        "count": 10
+      },
+      {
+        "copy": 103,
+        "target": 110
+      },
+      {
+        "copy": 104,
+        "count": 13
+      },
+      {
+        "copy": 117,
+        "target": 129
+      },
+      {
+        "copy": 118,
+        "count": 13
+      },
+      {
+        "copy": 131,
+        "target": 138
+      },
+      {
+        "copy": 132,
+        "count": 18
+      },
+      {
+        "copy": 150,
+        "target": 87
+      },
+      {
+        "copy": 151,
+        "count": 7
+      },
+      {
+        "copy": 158,
+        "target": 84
+      },
+      {
+        "copy": 159,
+        "count": 4
+      },
+      {
+        "copy": 163,
+        "target": 213
+      },
+      {
+        "copy": 164,
+        "count": 9
+      },
+      {
+        "copy": 173,
+        "target": 189
+      },
+      {
+        "copy": 174,
+        "count": 5
+      },
+      {
+        "copy": 179,
+        "target": 189
+      },
+      {
+        "copy": 180,
+        "count": 14
+      },
+      {
+        "copy": 194,
+        "target": 209
+      },
+      {
+        "copy": 195,
+        "count": 22
+      },
+      {
+        "copy": 217,
+        "target": 164
+      },
+      {
+        "copy": 218,
+        "count": 3
+      },
+      {
+        "copy": 221,
+        "target": 225
+      },
+      {
+        "copy": 222,
+        "count": 5
+      },
+      {
+        "copy": 227,
+        "target": 222
+      },
+      {
+        "copy": 228,
+        "target": 233
+      },
+      {
+        "copy": 229,
+        "count": 8
+      },
+      {
+        "copy": 237,
+        "target": 282
+      },
+      {
+        "copy": 238,
+        "count": 7
+      },
+      {
+        "copy": 245,
+        "target": 252
+      },
+      {
+        "copy": 246,
+        "count": 8
+      },
+      {
+        "copy": 254,
+        "target": 246
+      },
+      {
+        "copy": 255,
+        "target": 260
+      },
+      {
+        "copy": 256,
+        "count": 8
+      },
+      {
+        "copy": 264,
+        "target": 271
+      },
+      {
+        "copy": 265,
+        "count": 8
+      },
+      {
+        "copy": 273,
+        "target": 265
+      },
+      {
+        "copy": 274,
+        "target": 279
+      },
+      {
+        "copy": 275,
+        "count": 9
+      },
+      {
+        "copy": 284,
+        "target": 238
+      },
+      {
+        "copy": 285,
+        "target": 290
+      },
+      {
+        "copy": 286,
+        "count": 8
+      },
+      {
+        "copy": 294,
+        "target": 327
+      },
+      {
+        "copy": 295,
+        "count": 7
+      },
+      {
+        "copy": 302,
+        "target": 313
+      },
+      {
+        "copy": 303,
+        "count": 5
+      },
+      {
+        "copy": 308,
+        "target": 313
+      },
+      {
+        "copy": 309,
+        "count": 6
+      },
+      {
+        "copy": 315,
+        "target": 303
+      },
+      {
+        "copy": 316,
+        "target": 321
+      },
+      {
+        "copy": 317,
+        "count": 12
+      },
+      {
+        "copy": 329,
+        "target": 295
+      },
+      {
+        "copy": 330,
+        "target": 335
+      },
+      {
+        "copy": 331,
+        "count": 22
+      },
+      {
+        "copy": 353,
+        "target": 512
+      },
+      {
+        "copy": 354,
+        "count": 2
+      },
+      {
+        "copy": 356,
+        "target": 504
+      },
+      {
+        "copy": 357,
+        "count": 43
+      },
+      {
+        "copy": 400,
+        "target": 448
+      },
+      {
+        "copy": 401,
+        "count": 10
+      },
+      {
+        "copy": 411,
+        "target": 418
+      },
+      {
+        "copy": 412,
+        "count": 22
+      },
+      {
+        "copy": 434,
+        "target": 441
+      },
+      {
+        "copy": 435,
+        "count": 12
+      },
+      {
+        "copy": 447,
+        "target": 458
+      },
+      {
+        "copy": 448,
+        "count": 12
+      },
+      {
+        "copy": 460,
+        "target": 500
+      },
+      {
+        "copy": 461
+      },
+      {
+        "copy": 462,
+        "target": 466
+      },
+      {
+        "copy": 463,
+        "count": 2
+      },
+      {
+        "copy": 465,
+        "target": 484
+      },
+      {
+        "copy": 466
+      },
+      {
+        "copy": 467,
+        "target": 484
+      },
+      {
+        "copy": 468,
+        "count": 5
+      },
+      {
+        "copy": 473,
+        "target": 482
+      },
+      {
+        "copy": 474,
+        "count": 7
+      },
+      {
+        "copy": 481,
+        "target": 484
+      },
+      {
+        "copy": 482,
+        "count": 5
+      },
+      {
+        "copy": 487,
+        "target": 490
+      },
+      {
+        "copy": 488
+      },
+      {
+        "copy": 489,
+        "target": 492
+      },
+      {
+        "copy": 490,
+        "count": 4
+      },
+      {
+        "copy": 494,
+        "target": 497
+      },
+      {
+        "copy": 495
+      },
+      {
+        "copy": 496,
+        "target": 499
+      },
+      {
+        "copy": 497,
+        "count": 10
+      },
+      {
+        "copy": 507,
+        "target": 357
+      },
+      {
+        "copy": 508,
+        "count": 7
+      },
+      {
+        "copy": 515,
+        "target": 354
+      },
+      {
+        "copy": 516,
+        "count": 2
+      },
+      {
+        "copy": 518,
+        "target": 540
+      },
+      {
+        "copy": 519,
+        "count": 2
+      },
+      {
+        "copy": 521,
+        "target": 532
+      },
+      {
+        "copy": 522,
+        "count": 13
+      },
+      {
+        "copy": 535,
+        "target": 522
+      },
+      {
+        "copy": 536,
+        "count": 7
+      },
+      {
+        "copy": 543,
+        "target": 519
+      },
+      {
+        "copy": 544,
+        "count": 25
+      },
+      {
+        "copy": 569,
+        "target": 642
+      },
+      {
+        "copy": 570,
+        "count": 16
+      },
+      {
+        "copy": 586,
+        "target": 620
+      },
+      {
+        "copy": 587,
+        "count": 14
+      },
+      {
+        "copy": 601,
+        "target": 638
+      },
+      {
+        "copy": 602,
+        "count": 7
+      },
+      {
+        "copy": 609,
+        "target": 638
+      },
+      {
+        "copy": 610,
+        "count": 9
+      },
+      {
+        "copy": 619,
+        "target": 638
+      },
+      {
+        "copy": 620,
+        "count": 26
+      },
+      {
+        "copy": 646,
+        "target": 570
+      },
+      {
+        "copy": 647,
+        "count": 10
+      },
+      {
+        "op": "ldloc.0",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Void Geography::NoteScenario(DataCollection)"
+      },
+      {
+        "op": "ldloc.1",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Void Demography::Load(GameData)"
+      },
+      {
+        "copy": 657
+      }
+    ],
+    "eh": [
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 221,
+        "TryEnd": 229,
+        "HandlerStart": 229,
+        "HandlerEnd": 233,
+        "FilterStart": -1
+      },
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 245,
+        "TryEnd": 256,
+        "HandlerStart": 256,
+        "HandlerEnd": 260,
+        "FilterStart": -1
+      },
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 264,
+        "TryEnd": 275,
+        "HandlerStart": 275,
+        "HandlerEnd": 279,
+        "FilterStart": -1
+      },
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 237,
+        "TryEnd": 286,
+        "HandlerStart": 286,
+        "HandlerEnd": 290,
+        "FilterStart": -1
+      },
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 302,
+        "TryEnd": 317,
+        "HandlerStart": 317,
+        "HandlerEnd": 321,
+        "FilterStart": -1
+      },
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 294,
+        "TryEnd": 331,
+        "HandlerStart": 331,
+        "HandlerEnd": 335,
+        "FilterStart": -1
+      }
+    ],
+    "init": true,
+    "max": 7,
+    "oldCount": 658
+  },
+  {
+    "method": "NationBase NationBase::DeepCopy()",
+    "code": [
+      {
+        "copy": 0,
+        "count": 69
+      },
+      {
+        "copy": 69,
+        "target": 73
+      },
+      {
+        "copy": 70,
+        "count": 2
+      },
+      {
+        "copy": 72,
+        "target": 74
+      },
+      {
+        "copy": 73,
+        "count": 6
+      },
+      {
+        "copy": 79,
+        "target": 83
+      },
+      {
+        "copy": 80,
+        "count": 2
+      },
+      {
+        "copy": 82,
+        "target": 84
+      },
+      {
+        "copy": 83,
+        "count": 6
+      },
+      {
+        "copy": 89,
+        "target": 93
+      },
+      {
+        "copy": 90,
+        "count": 2
+      },
+      {
+        "copy": 92,
+        "target": 94
+      },
+      {
+        "copy": 93,
+        "count": 38
+      },
+      {
+        "copy": 131,
+        "target": 135
+      },
+      {
+        "copy": 132,
+        "count": 2
+      },
+      {
+        "copy": 134,
+        "target": 146
+      },
+      {
+        "copy": 135,
+        "count": 2
+      },
+      {
+        "copy": 137,
+        "target": 144
+      },
+      {
+        "copy": 138,
+        "count": 21
+      },
+      {
+        "copy": 159,
+        "target": 163
+      },
+      {
+        "copy": 160,
+        "count": 2
+      },
+      {
+        "copy": 162,
+        "target": 164
+      },
+      {
+        "copy": 163,
+        "count": 6
+      },
+      {
+        "op": "dup",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "ldarg.0",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Void MilitaryState::CopyArmy(NationBase,NationBase)"
+      },
+      {
+        "copy": 169
+      }
+    ],
+    "eh": [],
+    "init": true,
+    "max": 5,
+    "oldCount": 170
+  },
+  {
+    "method": "System.Void LandTile::AttemptToTakeTile(Nation)",
+    "code": [
+      {
+        "copy": 0,
+        "count": 2
+      },
+      {
+        "copy": 2,
+        "target": 7
+      },
+      {
+        "copy": 3,
+        "count": 3
+      },
+      {
+        "copy": 6,
+        "target": 8
+      },
+      {
+        "copy": 7,
+        "count": 3
+      },
+      {
+        "copy": 10,
+        "target": 41
+      },
+      {
+        "copy": 11,
+        "count": 3
+      },
+      {
+        "copy": 14,
+        "target": 16
+      },
+      {
+        "copy": 15,
+        "count": 3
+      },
+      {
+        "copy": 18,
+        "target": 30
+      },
+      {
+        "copy": 19,
+        "count": 3
+      },
+      {
+        "copy": 22,
+        "target": 30
+      },
+      {
+        "copy": 23,
+        "count": 23
+      },
+      {
+        "copy": 46,
+        "target": 52
+      },
+      {
+        "copy": 47,
+        "count": 10
+      },
+      {
+        "copy": 57,
+        "target": 63
+      },
+      {
+        "copy": 58,
+        "count": 9
+      },
+      {
+        "copy": 67,
+        "target": 69
+      },
+      {
+        "copy": 68
+      },
+      {
+        "op": "ldarg.1",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "ldarg.0",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "call",
+        "k": "MethodDefinition",
+        "v": "Nation LandTile::get_owner()"
+      },
+      {
+        "op": "ldarg.0",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "ldarg.0",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "ldfld",
+        "k": "FieldDefinition",
+        "v": "System.Int32 LandTile::health"
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Int32 Campaign::Damage(Nation,Nation,LandTile,System.Int32)"
+      },
+      {
+        "op": "stloc",
+        "k": "VariableDefinition",
+        "v": 0
+      },
+      {
+        "op": "ldloc",
+        "k": "VariableDefinition",
+        "v": 0
+      },
+      {
+        "op": "brfalse",
+        "k": "Instruction",
+        "v": 68
+      },
+      {
+        "copy": 69,
+        "count": 3
+      },
+      {
+        "copy": 72,
+        "target": 90
+      },
+      {
+        "copy": 73,
+        "count": 3
+      },
+      {
+        "op": "ldloc",
+        "k": "VariableDefinition",
+        "v": 0
+      },
+      {
+        "copy": 77,
+        "count": 7
+      }
+    ],
+    "eh": [],
+    "init": true,
+    "max": 9,
+    "oldCount": 84,
+    "vars": [
+      "System.Int32"
+    ]
+  },
+  {
+    "method": "System.Int32 Nation::GetIncomeThisCycle()",
+    "code": [
+      {
+        "copy": 0,
+        "count": 9
+      },
+      {
+        "copy": 9,
+        "target": 22
+      },
+      {
+        "copy": 10,
+        "count": 6
+      },
+      {
+        "copy": 16,
+        "target": 22
+      },
+      {
+        "copy": 17,
+        "count": 7
+      },
+      {
+        "copy": 24,
+        "target": 10
+      },
+      {
+        "copy": 25,
+        "target": 31
+      },
+      {
+        "copy": 26
+      },
+      {
+        "copy": 27,
+        "target": 30
+      },
+      {
+        "copy": 28,
+        "count": 4
+      },
+      {
+        "op": "ldarg.0",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Int32 Population::Report(System.Int32,Nation)"
+      },
+      {
+        "copy": 32
+      }
+    ],
+    "eh": [
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 9,
+        "TryEnd": 26,
+        "HandlerStart": 26,
+        "HandlerEnd": 31,
+        "FilterStart": -1
+      }
+    ],
+    "init": true,
+    "max": 2,
+    "oldCount": 33
+  },
+  {
+    "method": "System.Void City::.ctor(LandTile,Nation,System.String,System.Int32)",
+    "code": [
+      {
+        "copy": 0,
+        "count": 7
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Void Population::SetCity(LandTile,City)"
+      },
+      {
+        "copy": 8,
+        "count": 25
+      }
+    ],
+    "eh": [],
+    "init": true,
+    "max": 3,
+    "oldCount": 33
+  },
+  {
+    "method": "System.Void Map::SaveData(GameData)",
+    "code": [
+      {
+        "copy": 0,
+        "count": 46
+      },
+      {
+        "copy": 46,
+        "target": 50
+      },
+      {
+        "copy": 47,
+        "count": 2
+      },
+      {
+        "copy": 49,
+        "target": 51
+      },
+      {
+        "copy": 50,
+        "count": 6
+      },
+      {
+        "copy": 56,
+        "target": 168
+      },
+      {
+        "copy": 57,
+        "count": 2
+      },
+      {
+        "copy": 59,
+        "target": 160
+      },
+      {
+        "copy": 60,
+        "count": 9
+      },
+      {
+        "copy": 69,
+        "target": 75
+      },
+      {
+        "copy": 70,
+        "count": 4
+      },
+      {
+        "copy": 74,
+        "target": 90
+      },
+      {
+        "copy": 75,
+        "count": 18
+      },
+      {
+        "copy": 93,
+        "target": 99
+      },
+      {
+        "copy": 94,
+        "count": 4
+      },
+      {
+        "copy": 98,
+        "target": 119
+      },
+      {
+        "copy": 99,
+        "count": 9
+      },
+      {
+        "copy": 108,
+        "target": 111
+      },
+      {
+        "copy": 109
+      },
+      {
+        "copy": 110,
+        "target": 113
+      },
+      {
+        "copy": 111,
+        "count": 12
+      },
+      {
+        "copy": 123,
+        "target": 127
+      },
+      {
+        "copy": 124,
+        "count": 2
+      },
+      {
+        "copy": 126,
+        "target": 128
+      },
+      {
+        "copy": 127,
+        "count": 4
+      },
+      {
+        "copy": 131,
+        "target": 137
+      },
+      {
+        "copy": 132,
+        "count": 4
+      },
+      {
+        "copy": 136,
+        "target": 156
+      },
+      {
+        "copy": 137,
+        "count": 9
+      },
+      {
+        "copy": 146,
+        "target": 149
+      },
+      {
+        "copy": 147
+      },
+      {
+        "copy": 148,
+        "target": 151
+      },
+      {
+        "copy": 149,
+        "count": 14
+      },
+      {
+        "copy": 163,
+        "target": 60
+      },
+      {
+        "copy": 164,
+        "count": 7
+      },
+      {
+        "copy": 171,
+        "target": 57
+      },
+      {
+        "copy": 172,
+        "count": 19
+      },
+      {
+        "copy": 191,
+        "target": 194
+      },
+      {
+        "copy": 192
+      },
+      {
+        "copy": 193,
+        "target": 196
+      },
+      {
+        "copy": 194,
+        "count": 12
+      },
+      {
+        "copy": 206,
+        "target": 209
+      },
+      {
+        "copy": 207
+      },
+      {
+        "copy": 208,
+        "target": 211
+      },
+      {
+        "copy": 209,
+        "count": 3
+      },
+      {
+        "op": "ldarg.1",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Void Demography::Capture(GameData)"
+      },
+      {
+        "copy": 212
+      }
+    ],
+    "eh": [],
+    "init": true,
+    "max": 4,
+    "oldCount": 213
+  },
+  {
+    "method": "System.Void BonusBlock::Initialize(BonusHit)",
+    "code": [
+      {
+        "copy": 0,
+        "count": 8
+      },
+      {
+        "copy": 8,
+        "target": 19
+      },
+      {
+        "copy": 9,
+        "count": 3
+      },
+      {
+        "copy": 12,
+        "target": 16
+      },
+      {
+        "copy": 13,
+        "count": 2
+      },
+      {
+        "copy": 15,
+        "target": 21
+      },
+      {
+        "copy": 16,
+        "count": 2
+      },
+      {
+        "copy": 18,
+        "target": 21
+      },
+      {
+        "copy": 19,
+        "count": 26
+      },
+      {
+        "copy": 45,
+        "target": 48
+      },
+      {
+        "copy": 46
+      },
+      {
+        "copy": 47,
+        "target": 49
+      },
+      {
+        "copy": 48,
+        "count": 43
+      },
+      {
+        "op": "ldarg.0",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "ldfld",
+        "k": "FieldDefinition",
+        "v": "TooltipTrigger BonusBlock::tooltip"
+      },
+      {
+        "op": "ldarg.1",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Void Economy::TaxTooltip(TooltipTrigger,BonusHit)"
+      },
+      {
+        "copy": 91
+      }
+    ],
+    "eh": [],
+    "init": true,
+    "max": 4,
+    "oldCount": 92
+  },
+  {
+    "method": "System.Void LandTile::SetType(Terrain)",
+    "code": [
+      {
+        "copy": 0,
+        "count": 2
+      },
+      {
+        "copy": 2,
+        "target": 7
+      },
+      {
+        "copy": 3,
+        "count": 9
+      },
+      {
+        "copy": 12,
+        "target": 17
+      },
+      {
+        "copy": 13,
+        "count": 19
+      },
+      {
+        "copy": 32,
+        "target": 40
+      },
+      {
+        "copy": 33,
+        "count": 6
+      },
+      {
+        "copy": 39,
+        "target": 41
+      },
+      {
+        "copy": 40,
+        "count": 5
+      },
+      {
+        "copy": 45,
+        "target": 53
+      },
+      {
+        "copy": 46,
+        "count": 6
+      },
+      {
+        "copy": 52,
+        "target": 54
+      },
+      {
+        "copy": 53,
+        "count": 19
+      },
+      {
+        "op": "ldarg.0",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Void Population::TerrainChanged(LandTile)"
+      },
+      {
+        "copy": 72
+      }
+    ],
+    "eh": [],
+    "init": true,
+    "max": 3,
+    "oldCount": 73
+  },
+  {
+    "method": "System.Void StatsManager::RemapGraph()",
+    "code": [
+      {
+        "copy": 0,
+        "count": 3
+      },
+      {
+        "copy": 3,
+        "target": 5
+      },
+      {
+        "copy": 4,
+        "count": 5
+      },
+      {
+        "copy": 9,
+        "target": [
+          17,
+          32,
+          53,
+          68,
+          98,
+          83,
+          113,
+          138,
+          159,
+          180
+        ]
+      },
+      {
+        "op": "ldloc.0",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "ldc.i4.s",
+        "k": "SByte",
+        "v": "10"
+      },
+      {
+        "op": "bne.un",
+        "k": "Instruction",
+        "v": 16
+      },
+      {
+        "op": "ldarg.0",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Collections.Generic.List`1<Nation> Prestige::Rank()"
+      },
+      {
+        "op": "stfld",
+        "k": "FieldDefinition",
+        "v": "System.Collections.Generic.List`1<Nation> StatsManager::rankedNations"
+      },
+      {
+        "copy": 10,
+        "target": 194
+      },
+      {
+        "copy": 11,
+        "count": 4
+      },
+      {
+        "copy": 15,
+        "target": 28
+      },
+      {
+        "copy": 16,
+        "count": 9
+      },
+      {
+        "copy": 25,
+        "target": 194
+      },
+      {
+        "copy": 26,
+        "count": 10
+      },
+      {
+        "copy": 36,
+        "target": 49
+      },
+      {
+        "copy": 37,
+        "count": 9
+      },
+      {
+        "copy": 46,
+        "target": 194
+      },
+      {
+        "copy": 47,
+        "count": 4
+      },
+      {
+        "copy": 51,
+        "target": 64
+      },
+      {
+        "copy": 52,
+        "count": 9
+      },
+      {
+        "copy": 61,
+        "target": 194
+      },
+      {
+        "copy": 62,
+        "count": 4
+      },
+      {
+        "copy": 66,
+        "target": 79
+      },
+      {
+        "copy": 67,
+        "count": 9
+      },
+      {
+        "copy": 76,
+        "target": 194
+      },
+      {
+        "copy": 77,
+        "count": 4
+      },
+      {
+        "copy": 81,
+        "target": 94
+      },
+      {
+        "copy": 82,
+        "count": 9
+      },
+      {
+        "copy": 91,
+        "target": 194
+      },
+      {
+        "copy": 92,
+        "count": 4
+      },
+      {
+        "copy": 96,
+        "target": 109
+      },
+      {
+        "copy": 97,
+        "count": 9
+      },
+      {
+        "copy": 106,
+        "target": 194
+      },
+      {
+        "copy": 107,
+        "count": 4
+      },
+      {
+        "copy": 111,
+        "target": 124
+      },
+      {
+        "copy": 112,
+        "count": 9
+      },
+      {
+        "copy": 121,
+        "target": 134
+      },
+      {
+        "copy": 122,
+        "count": 9
+      },
+      {
+        "copy": 131,
+        "target": 194
+      },
+      {
+        "copy": 132,
+        "count": 10
+      },
+      {
+        "copy": 142,
+        "target": 155
+      },
+      {
+        "copy": 143,
+        "count": 9
+      },
+      {
+        "copy": 152,
+        "target": 194
+      },
+      {
+        "copy": 153,
+        "count": 10
+      },
+      {
+        "copy": 163,
+        "target": 176
+      },
+      {
+        "copy": 164,
+        "count": 9
+      },
+      {
+        "copy": 173,
+        "target": 194
+      },
+      {
+        "copy": 174,
+        "count": 4
+      },
+      {
+        "copy": 178,
+        "target": 191
+      },
+      {
+        "copy": 179,
+        "count": 12
+      },
+      {
+        "copy": 191,
+        "target": 214
+      },
+      {
+        "copy": 192,
+        "count": 6
+      },
+      {
+        "copy": 198,
+        "target": 208
+      },
+      {
+        "copy": 199,
+        "count": 2
+      },
+      {
+        "copy": 201,
+        "target": 211
+      },
+      {
+        "copy": 202,
+        "count": 2
+      },
+      {
+        "copy": 204,
+        "target": 249
+      },
+      {
+        "copy": 205,
+        "count": 2
+      },
+      {
+        "copy": 207,
+        "target": 249
+      },
+      {
+        "copy": 208,
+        "count": 3
+      },
+      {
+        "copy": 211,
+        "target": 234
+      },
+      {
+        "copy": 212,
+        "count": 6
+      },
+      {
+        "copy": 218,
+        "target": 228
+      },
+      {
+        "copy": 219,
+        "count": 2
+      },
+      {
+        "copy": 221,
+        "target": 231
+      },
+      {
+        "copy": 222,
+        "count": 2
+      },
+      {
+        "copy": 224,
+        "target": 249
+      },
+      {
+        "copy": 225,
+        "count": 2
+      },
+      {
+        "copy": 227,
+        "target": 249
+      },
+      {
+        "copy": 228,
+        "count": 6
+      },
+      {
+        "copy": 234,
+        "target": 244
+      },
+      {
+        "copy": 235,
+        "count": 2
+      },
+      {
+        "copy": 237,
+        "target": 247
+      },
+      {
+        "copy": 238,
+        "count": 2
+      },
+      {
+        "copy": 240,
+        "target": 249
+      },
+      {
+        "copy": 241,
+        "count": 6
+      }
+    ],
+    "eh": [],
+    "init": true,
+    "max": 5,
+    "oldCount": 247
+  },
+  {
+    "method": "System.Void Inputs::OnRightClick(UnityEngine.InputSystem.InputAction/CallbackContext)",
+    "code": [
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Boolean WorldRankPanel::IsOpen()"
+      },
+      {
+        "op": "brfalse",
+        "k": "Instruction",
+        "v": 3
+      },
+      {
+        "op": "ret",
+        "k": "None",
+        "v": null
+      },
+      {
+        "copy": 0,
+        "count": 2
+      },
+      {
+        "copy": 2,
+        "target": 11
+      },
+      {
+        "copy": 3,
+        "count": 8
+      },
+      {
+        "copy": 11,
+        "target": 41
+      },
+      {
+        "copy": 12,
+        "count": 8
+      },
+      {
+        "copy": 20,
+        "target": 35
+      },
+      {
+        "copy": 21,
+        "count": 19
+      },
+      {
+        "copy": 40,
+        "target": 57
+      },
+      {
+        "copy": 41,
+        "count": 3
+      },
+      {
+        "copy": 44,
+        "target": 57
+      },
+      {
+        "copy": 45,
+        "count": 5
+      },
+      {
+        "copy": 50,
+        "target": 56
+      },
+      {
+        "copy": 51,
+        "count": 4
+      }
+    ],
+    "eh": [],
+    "init": true,
+    "max": 3,
+    "oldCount": 55
+  },
+  {
+    "method": "System.Void StatsManager::<SetupDropdown>b__13_0(System.Int32)",
+    "code": [
+      {
+        "op": "ldarg.0",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "ldarg.1",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Boolean WorldRankPanel::HandleChoice(StatsManager,System.Int32)"
+      },
+      {
+        "op": "brfalse",
+        "k": "Instruction",
+        "v": 5
+      },
+      {
+        "op": "ret",
+        "k": "None",
+        "v": null
+      },
+      {
+        "copy": 0,
+        "count": 6
+      }
+    ],
+    "eh": [],
+    "init": false,
+    "max": 8,
+    "oldCount": 6
+  },
+  {
+    "method": "System.Boolean Bonus_Cores::RequirementMent(Nation)",
+    "code": [
+      {
+        "op": "ldc.i4.0",
+        "k": "None",
+        "v": null
+      },
+      {
+        "copy": 1
+      }
+    ],
+    "eh": [],
+    "init": false,
+    "max": 8,
+    "oldCount": 2
+  },
+  {
+    "method": "System.Void Map::CreateEmptyMap()",
+    "code": [
+      {
+        "copy": 0,
+        "count": 15
+      },
+      {
+        "copy": 15,
+        "target": 22
+      },
+      {
+        "copy": 16,
+        "count": 42
+      },
+      {
+        "copy": 58,
+        "target": 99
+      },
+      {
+        "copy": 59,
+        "count": 2
+      },
+      {
+        "copy": 61,
+        "target": 91
+      },
+      {
+        "copy": 62,
+        "count": 13
+      },
+      {
+        "copy": 75,
+        "target": 82
+      },
+      {
+        "copy": 76,
+        "count": 18
+      },
+      {
+        "copy": 94,
+        "target": 62
+      },
+      {
+        "copy": 95,
+        "count": 7
+      },
+      {
+        "copy": 102,
+        "target": 59
+      },
+      {
+        "copy": 103,
+        "count": 2
+      },
+      {
+        "copy": 105,
+        "target": 161
+      },
+      {
+        "copy": 106,
+        "count": 2
+      },
+      {
+        "copy": 108,
+        "target": 153
+      },
+      {
+        "copy": 109,
+        "count": 47
+      },
+      {
+        "copy": 156,
+        "target": 109
+      },
+      {
+        "copy": 157,
+        "count": 7
+      },
+      {
+        "copy": 164,
+        "target": 106
+      },
+      {
+        "copy": 165,
+        "count": 6
+      },
+      {
+        "op": "ldnull",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Void Demography::Load(GameData)"
+      },
+      {
+        "copy": 171
+      }
+    ],
+    "eh": [],
+    "init": true,
+    "max": 7,
+    "oldCount": 172
+  },
+  {
+    "method": "System.Int32 Bonus_Land::Points(Nation,System.Int32&)",
+    "code": [
+      {
+        "op": "ldarg.1",
+        "k": "None",
+        "v": null
+      },
+      {
+        "copy": 0
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Int32 Economy::LandTax(Nation,System.Int32&)"
+      },
+      {
+        "copy": 9
+      }
+    ],
+    "eh": [],
+    "init": false,
+    "max": 8,
+    "oldCount": 10
+  },
+  {
+    "method": "System.Void Inputs::OnGUI()",
+    "new": true,
+    "code": [
+      {
+        "op": "ldarg.0",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "ldarg.0",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "ldfld",
+        "k": "FieldDefinition",
+        "v": "MapUtils/ClickTarget Inputs::clickTarget"
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Void Population::Draw(Inputs,MapUtils/ClickTarget)"
+      },
+      {
+        "op": "ret",
+        "k": "None",
+        "v": null
+      }
+    ],
+    "vars": [],
+    "eh": [],
+    "init": false,
+    "max": 8
+  },
+  {
+    "method": "System.Void Events::TryWar(Nation,Nation,System.Boolean,System.Boolean)",
+    "code": [
+      {
+        "copy": 0,
+        "count": 8
+      },
+      {
+        "copy": 8,
+        "target": 10
+      },
+      {
+        "copy": 9,
+        "count": 5
+      },
+      {
+        "copy": 14,
+        "target": 26
+      },
+      {
+        "copy": 15,
+        "count": 4
+      },
+      {
+        "copy": 19,
+        "target": 25
+      },
+      {
+        "copy": 20,
+        "count": 4
+      },
+      {
+        "copy": 24,
+        "target": 26
+      },
+      {
+        "copy": 25,
+        "count": 4
+      },
+      {
+        "copy": 29,
+        "target": 119
+      },
+      {
+        "copy": 30,
+        "count": 7
+      },
+      {
+        "copy": 37,
+        "target": 44
+      },
+      {
+        "copy": 38,
+        "count": 13
+      },
+      {
+        "copy": 51,
+        "target": 58
+      },
+      {
+        "copy": 52,
+        "count": 40
+      },
+      {
+        "copy": 92,
+        "target": 103
+      },
+      {
+        "copy": 93,
+        "count": 2
+      },
+      {
+        "copy": 95,
+        "target": 103
+      },
+      {
+        "copy": 96,
+        "count": 10
+      },
+      {
+        "copy": 106,
+        "target": 118
+      },
+      {
+        "copy": 107,
+        "count": 3
+      },
+      {
+        "copy": 110,
+        "target": 118
+      },
+      {
+        "copy": 111,
+        "count": 9
+      },
+      {
+        "copy": 120,
+        "target": 134
+      },
+      {
+        "copy": 121,
+        "count": 2
+      },
+      {
+        "copy": 123,
+        "target": 134
+      },
+      {
+        "copy": 124,
+        "count": 4
+      },
+      {
+        "copy": 128,
+        "target": 134
+      },
+      {
+        "copy": 129,
+        "count": 3
+      },
+      {
+        "copy": 132,
+        "target": 134
+      },
+      {
+        "copy": 133,
+        "count": 3
+      },
+      {
+        "copy": 136,
+        "target": 143
+      },
+      {
+        "copy": 137,
+        "count": 4
+      },
+      {
+        "copy": 141,
+        "target": 143
+      },
+      {
+        "copy": 142,
+        "count": 3
+      },
+      {
+        "copy": 145,
+        "target": 152
+      },
+      {
+        "copy": 146,
+        "count": 4
+      },
+      {
+        "copy": 150,
+        "target": 152
+      },
+      {
+        "copy": 151,
+        "count": 3
+      },
+      {
+        "copy": 154,
+        "target": 166
+      },
+      {
+        "copy": 155,
+        "count": 2
+      },
+      {
+        "copy": 157,
+        "target": 166
+      },
+      {
+        "copy": 158,
+        "count": 6
+      },
+      {
+        "copy": 164,
+        "target": 166
+      },
+      {
+        "copy": 165,
+        "count": 3
+      },
+      {
+        "copy": 168,
+        "target": 185
+      },
+      {
+        "copy": 169,
+        "count": 4
+      },
+      {
+        "copy": 173,
+        "target": 185
+      },
+      {
+        "copy": 174,
+        "count": 2
+      },
+      {
+        "copy": 176,
+        "target": 185
+      },
+      {
+        "copy": 177,
+        "count": 6
+      },
+      {
+        "copy": 183,
+        "target": 185
+      },
+      {
+        "copy": 184,
+        "count": 3
+      },
+      {
+        "copy": 187,
+        "target": 208
+      },
+      {
+        "copy": 188,
+        "count": 2
+      },
+      {
+        "copy": 190,
+        "target": 208
+      },
+      {
+        "copy": 191,
+        "count": 5
+      },
+      {
+        "copy": 196,
+        "target": 208
+      },
+      {
+        "copy": 197,
+        "count": 9
+      },
+      {
+        "copy": 206,
+        "target": 208
+      },
+      {
+        "copy": 207,
+        "count": 2
+      },
+      {
+        "copy": 209,
+        "target": 215
+      },
+      {
+        "copy": 210,
+        "count": 3
+      },
+      {
+        "copy": 213,
+        "target": 215
+      },
+      {
+        "copy": 214,
+        "count": 4
+      },
+      {
+        "copy": 218,
+        "target": 220
+      },
+      {
+        "copy": 219,
+        "count": 2
+      },
+      {
+        "copy": 221,
+        "target": 228
+      },
+      {
+        "copy": 222,
+        "count": 4
+      },
+      {
+        "copy": 226,
+        "target": 228
+      },
+      {
+        "copy": 227,
+        "count": 17
+      },
+      {
+        "copy": 244,
+        "target": 273
+      },
+      {
+        "copy": 245,
+        "count": 5
+      },
+      {
+        "copy": 250,
+        "target": 265
+      },
+      {
+        "copy": 251,
+        "count": 9
+      },
+      {
+        "copy": 260,
+        "target": 265
+      },
+      {
+        "copy": 261,
+        "count": 6
+      },
+      {
+        "copy": 267,
+        "target": 251
+      },
+      {
+        "copy": 268,
+        "target": 278
+      },
+      {
+        "copy": 269,
+        "count": 11
+      },
+      {
+        "copy": 280,
+        "target": 294
+      },
+      {
+        "copy": 281,
+        "count": 7
+      },
+      {
+        "copy": 288,
+        "target": 294
+      },
+      {
+        "copy": 289,
+        "count": 9
+      },
+      {
+        "copy": 298,
+        "target": 323
+      },
+      {
+        "copy": 299,
+        "count": 6
+      },
+      {
+        "copy": 305,
+        "target": 323
+      },
+      {
+        "copy": 306,
+        "count": 5
+      },
+      {
+        "copy": 311,
+        "target": 323
+      },
+      {
+        "copy": 312,
+        "count": 6
+      },
+      {
+        "copy": 318,
+        "target": 323
+      },
+      {
+        "copy": 319,
+        "count": 6
+      },
+      {
+        "copy": 325,
+        "target": 299
+      },
+      {
+        "copy": 326,
+        "target": 331
+      },
+      {
+        "copy": 327,
+        "count": 6
+      },
+      {
+        "copy": 333,
+        "target": 362
+      },
+      {
+        "copy": 334,
+        "count": 5
+      },
+      {
+        "copy": 339,
+        "target": 354
+      },
+      {
+        "copy": 340,
+        "count": 9
+      },
+      {
+        "copy": 349,
+        "target": 354
+      },
+      {
+        "copy": 350,
+        "count": 6
+      },
+      {
+        "copy": 356,
+        "target": 340
+      },
+      {
+        "copy": 357,
+        "target": 367
+      },
+      {
+        "copy": 358,
+        "count": 11
+      },
+      {
+        "copy": 369,
+        "target": 387
+      },
+      {
+        "copy": 370,
+        "count": 11
+      },
+      {
+        "copy": 381,
+        "target": 387
+      },
+      {
+        "copy": 382,
+        "count": 9
+      },
+      {
+        "copy": 391,
+        "target": 406
+      },
+      {
+        "copy": 392,
+        "count": 9
+      },
+      {
+        "copy": 401,
+        "target": 406
+      },
+      {
+        "copy": 402,
+        "count": 6
+      },
+      {
+        "copy": 408,
+        "target": 392
+      },
+      {
+        "copy": 409,
+        "target": 414
+      },
+      {
+        "copy": 410,
+        "count": 24
+      },
+      {
+        "copy": 434,
+        "target": 441
+      },
+      {
+        "copy": 435,
+        "count": 5
+      },
+      {
+        "copy": 440,
+        "target": 442
+      },
+      {
+        "copy": 441,
+        "count": 8
+      },
+      {
+        "copy": 449,
+        "target": 473
+      },
+      {
+        "copy": 450
+      },
+      {
+        "copy": 451,
+        "target": 471
+      },
+      {
+        "copy": 452,
+        "count": 2
+      },
+      {
+        "copy": 454,
+        "target": 471
+      },
+      {
+        "copy": 455,
+        "count": 6
+      },
+      {
+        "copy": 461,
+        "target": 469
+      },
+      {
+        "copy": 462,
+        "count": 6
+      },
+      {
+        "copy": 468,
+        "target": 474
+      },
+      {
+        "copy": 469
+      },
+      {
+        "copy": 470,
+        "target": 474
+      },
+      {
+        "copy": 471
+      },
+      {
+        "copy": 472,
+        "target": 474
+      },
+      {
+        "copy": 473,
+        "count": 6
+      },
+      {
+        "copy": 479,
+        "target": 537
+      },
+      {
+        "copy": 480,
+        "count": 17
+      },
+      {
+        "copy": 497,
+        "target": 526
+      },
+      {
+        "copy": 498,
+        "count": 4
+      },
+      {
+        "copy": 502,
+        "target": 518
+      },
+      {
+        "copy": 503,
+        "count": 5
+      },
+      {
+        "copy": 508,
+        "target": 518
+      },
+      {
+        "copy": 509,
+        "count": 3
+      },
+      {
+        "op": "ldc.i4.s",
+        "k": "SByte",
+        "v": "4"
+      },
+      {
+        "op": "ldc.i4.s",
+        "k": "SByte",
+        "v": "8"
+      },
+      {
+        "copy": 514,
+        "count": 6
+      },
+      {
+        "copy": 520,
+        "target": 503
+      },
+      {
+        "copy": 521,
+        "target": 526
+      },
+      {
+        "copy": 522,
+        "count": 8
+      },
+      {
+        "copy": 530,
+        "target": 535
+      },
+      {
+        "copy": 531,
+        "count": 3
+      },
+      {
+        "copy": 534,
+        "target": 537
+      },
+      {
+        "copy": 535,
+        "count": 4
+      },
+      {
+        "copy": 539,
+        "target": 480
+      },
+      {
+        "copy": 540,
+        "target": 545
+      },
+      {
+        "copy": 541,
+        "count": 8
+      },
+      {
+        "copy": 549,
+        "target": 607
+      },
+      {
+        "copy": 550,
+        "count": 17
+      },
+      {
+        "copy": 567,
+        "target": 596
+      },
+      {
+        "copy": 568,
+        "count": 4
+      },
+      {
+        "copy": 572,
+        "target": 588
+      },
+      {
+        "copy": 573,
+        "count": 5
+      },
+      {
+        "copy": 578,
+        "target": 588
+      },
+      {
+        "copy": 579,
+        "count": 3
+      },
+      {
+        "op": "ldc.i4.1",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "ldc.i4.4",
+        "k": "None",
+        "v": null
+      },
+      {
+        "copy": 584,
+        "count": 6
+      },
+      {
+        "copy": 590,
+        "target": 573
+      },
+      {
+        "copy": 591,
+        "target": 596
+      },
+      {
+        "copy": 592,
+        "count": 8
+      },
+      {
+        "copy": 600,
+        "target": 605
+      },
+      {
+        "copy": 601,
+        "count": 3
+      },
+      {
+        "copy": 604,
+        "target": 607
+      },
+      {
+        "copy": 605,
+        "count": 4
+      },
+      {
+        "copy": 609,
+        "target": 550
+      },
+      {
+        "copy": 610,
+        "target": 615
+      },
+      {
+        "copy": 611,
+        "count": 14
+      },
+      {
+        "copy": 625,
+        "target": 631
+      },
+      {
+        "copy": 626,
+        "count": 10
+      }
+    ],
+    "eh": [
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 250,
+        "TryEnd": 269,
+        "HandlerStart": 269,
+        "HandlerEnd": 273,
+        "FilterStart": -1
+      },
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 298,
+        "TryEnd": 327,
+        "HandlerStart": 327,
+        "HandlerEnd": 331,
+        "FilterStart": -1
+      },
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 339,
+        "TryEnd": 358,
+        "HandlerStart": 358,
+        "HandlerEnd": 362,
+        "FilterStart": -1
+      },
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 391,
+        "TryEnd": 410,
+        "HandlerStart": 410,
+        "HandlerEnd": 414,
+        "FilterStart": -1
+      },
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 502,
+        "TryEnd": 522,
+        "HandlerStart": 522,
+        "HandlerEnd": 526,
+        "FilterStart": -1
+      },
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 479,
+        "TryEnd": 541,
+        "HandlerStart": 541,
+        "HandlerEnd": 545,
+        "FilterStart": -1
+      },
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 572,
+        "TryEnd": 592,
+        "HandlerStart": 592,
+        "HandlerEnd": 596,
+        "FilterStart": -1
+      },
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 549,
+        "TryEnd": 611,
+        "HandlerStart": 611,
+        "HandlerEnd": 615,
+        "FilterStart": -1
+      }
+    ],
+    "init": true,
+    "max": 4,
+    "oldCount": 636
+  },
+  {
+    "method": "System.Void City::DestroyCity()",
+    "code": [
+      {
+        "copy": 0,
+        "count": 8
+      },
+      {
+        "copy": 8,
+        "target": 15
+      },
+      {
+        "copy": 9,
+        "count": 9
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Void Population::SetCity(LandTile,City)"
+      },
+      {
+        "copy": 19,
+        "count": 3
+      },
+      {
+        "copy": 22,
+        "target": 25
+      },
+      {
+        "copy": 23
+      },
+      {
+        "copy": 24,
+        "target": 26
+      },
+      {
+        "copy": 25,
+        "count": 6
+      }
+    ],
+    "eh": [],
+    "init": true,
+    "max": 3,
+    "oldCount": 31
+  },
+  {
+    "method": "System.Void Inputs::OnEscStarted(UnityEngine.InputSystem.InputAction/CallbackContext)",
+    "code": [
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Boolean WorldRankPanel::TryClose()"
+      },
+      {
+        "op": "brfalse",
+        "k": "Instruction",
+        "v": 3
+      },
+      {
+        "op": "ret",
+        "k": "None",
+        "v": null
+      },
+      {
+        "copy": 0,
+        "count": 2
+      },
+      {
+        "copy": 2,
+        "target": 9
+      },
+      {
+        "copy": 3,
+        "count": 5
+      },
+      {
+        "copy": 8,
+        "target": 15
+      },
+      {
+        "copy": 9,
+        "count": 5
+      },
+      {
+        "copy": 14,
+        "target": 21
+      },
+      {
+        "copy": 15,
+        "count": 5
+      },
+      {
+        "copy": 20,
+        "target": 27
+      },
+      {
+        "copy": 21,
+        "count": 5
+      },
+      {
+        "copy": 26,
+        "target": 33
+      },
+      {
+        "copy": 27,
+        "count": 5
+      },
+      {
+        "copy": 32,
+        "target": 39
+      },
+      {
+        "copy": 33,
+        "count": 6
+      },
+      {
+        "copy": 39,
+        "target": 46
+      },
+      {
+        "copy": 40,
+        "count": 5
+      },
+      {
+        "copy": 45,
+        "target": 53
+      },
+      {
+        "copy": 46,
+        "count": 6
+      },
+      {
+        "copy": 52,
+        "target": 59
+      },
+      {
+        "copy": 53,
+        "count": 5
+      },
+      {
+        "copy": 58,
+        "target": 65
+      },
+      {
+        "copy": 59,
+        "count": 6
+      }
+    ],
+    "eh": [],
+    "init": true,
+    "max": 2,
+    "oldCount": 65
+  },
+  {
+    "method": "System.Void StatsManager::SetupDropdown()",
+    "code": [
+      {
+        "copy": 0,
+        "count": 46
+      },
+      {
+        "op": "dup",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "ldstr",
+        "k": "String",
+        "v": "综合国力"
+      },
+      {
+        "op": "callvirt",
+        "k": "MethodReference",
+        "v": "System.Void System.Collections.Generic.List`1<System.String>::Add(!0)"
+      },
+      {
+        "copy": 46,
+        "count": 13
+      }
+    ],
+    "eh": [],
+    "init": true,
+    "max": 4,
+    "oldCount": 59
+  },
+  {
+    "method": "War War::DeepCopy()",
+    "code": [
+      {
+        "copy": 0,
+        "count": 5
+      },
+      {
+        "copy": 5,
+        "target": 9
+      },
+      {
+        "copy": 6,
+        "count": 2
+      },
+      {
+        "copy": 8,
+        "target": 10
+      },
+      {
+        "copy": 9,
+        "count": 6
+      },
+      {
+        "copy": 15,
+        "target": 19
+      },
+      {
+        "copy": 16,
+        "count": 2
+      },
+      {
+        "copy": 18,
+        "target": 20
+      },
+      {
+        "copy": 19,
+        "count": 6
+      },
+      {
+        "copy": 25,
+        "target": 29
+      },
+      {
+        "copy": 26,
+        "count": 2
+      },
+      {
+        "copy": 28,
+        "target": 30
+      },
+      {
+        "copy": 29,
+        "count": 6
+      },
+      {
+        "copy": 35,
+        "target": 39
+      },
+      {
+        "copy": 36,
+        "count": 2
+      },
+      {
+        "copy": 38,
+        "target": 40
+      },
+      {
+        "copy": 39,
+        "count": 23
+      },
+      {
+        "op": "dup",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "ldarg.0",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Void MilitaryState::CopyWar(War,War)"
+      },
+      {
+        "copy": 62
+      }
+    ],
+    "eh": [],
+    "init": true,
+    "max": 4,
+    "oldCount": 63
+  },
+  {
+    "method": "System.Void Events::EndWars()",
+    "code": [
+      {
+        "op": "ldarg.0",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "ldfld",
+        "k": "FieldDefinition",
+        "v": "System.Single Events::inGameTime"
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Void Campaign::UpdateClock(System.Single)"
+      },
+      {
+        "copy": 0,
+        "count": 2
+      },
+      {
+        "copy": 2,
+        "target": 7
+      },
+      {
+        "copy": 3,
+        "count": 12
+      },
+      {
+        "copy": 15,
+        "target": 130
+      },
+      {
+        "copy": 16,
+        "count": 10
+      },
+      {
+        "op": "nop",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Boolean Campaign::ShouldEnd(System.Single,War)"
+      },
+      {
+        "copy": 28,
+        "target": 55
+      },
+      {
+        "copy": 29,
+        "count": 4
+      },
+      {
+        "copy": 33,
+        "target": 55
+      },
+      {
+        "copy": 34,
+        "count": 4
+      },
+      {
+        "copy": 38,
+        "target": 55
+      },
+      {
+        "copy": 39,
+        "count": 3
+      },
+      {
+        "op": "ldloc",
+        "k": "VariableDefinition",
+        "v": 4
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Boolean Campaign::CanEndBankruptcy(System.Boolean,War)"
+      },
+      {
+        "copy": 42,
+        "target": 126
+      },
+      {
+        "copy": 43,
+        "count": 6
+      },
+      {
+        "copy": 49,
+        "target": 126
+      },
+      {
+        "copy": 50,
+        "count": 3
+      },
+      {
+        "copy": 53,
+        "target": 61
+      },
+      {
+        "copy": 54,
+        "count": 20
+      },
+      {
+        "copy": 74,
+        "target": 99
+      },
+      {
+        "copy": 75,
+        "count": 4
+      },
+      {
+        "copy": 79,
+        "target": 99
+      },
+      {
+        "copy": 80,
+        "count": 16
+      },
+      {
+        "copy": 96,
+        "target": 121
+      },
+      {
+        "copy": 97
+      },
+      {
+        "copy": 98,
+        "target": 123
+      },
+      {
+        "copy": 99,
+        "count": 2
+      },
+      {
+        "copy": 101,
+        "target": 123
+      },
+      {
+        "copy": 102,
+        "count": 6
+      },
+      {
+        "copy": 108,
+        "target": 121
+      },
+      {
+        "copy": 109,
+        "count": 6
+      },
+      {
+        "copy": 115,
+        "target": 123
+      },
+      {
+        "copy": 116,
+        "count": 11
+      },
+      {
+        "copy": 127,
+        "target": 19
+      },
+      {
+        "copy": 128
+      },
+      {
+        "copy": 129,
+        "target": 174
+      },
+      {
+        "copy": 130
+      },
+      {
+        "copy": 131,
+        "target": 139
+      },
+      {
+        "copy": 132,
+        "count": 5
+      },
+      {
+        "copy": 137,
+        "target": 166
+      },
+      {
+        "copy": 138,
+        "count": 25
+      },
+      {
+        "copy": 163,
+        "target": 143
+      },
+      {
+        "copy": 164,
+        "target": 174
+      },
+      {
+        "copy": 165,
+        "count": 5
+      }
+    ],
+    "eh": [
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 142,
+        "TryEnd": 170,
+        "HandlerStart": 170,
+        "HandlerEnd": 174,
+        "FilterStart": -1
+      }
+    ],
+    "init": true,
+    "max": 5,
+    "oldCount": 170
+  },
+  {
+    "method": "System.Void Inputs::OnLeftHeld()",
+    "code": [
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Boolean WorldRankPanel::IsOpen()"
+      },
+      {
+        "op": "brfalse",
+        "k": "Instruction",
+        "v": 3
+      },
+      {
+        "op": "ret",
+        "k": "None",
+        "v": null
+      },
+      {
+        "copy": 0,
+        "count": 7
+      },
+      {
+        "copy": 7,
+        "target": 36
+      },
+      {
+        "copy": 8,
+        "count": 7
+      },
+      {
+        "copy": 15,
+        "target": 36
+      },
+      {
+        "copy": 16,
+        "count": 2
+      },
+      {
+        "copy": 18,
+        "target": 36
+      },
+      {
+        "copy": 19,
+        "count": 3
+      },
+      {
+        "copy": 22,
+        "target": 36
+      },
+      {
+        "copy": 23,
+        "count": 2
+      },
+      {
+        "copy": 25,
+        "target": 36
+      },
+      {
+        "copy": 26,
+        "count": 2
+      },
+      {
+        "copy": 28,
+        "target": 36
+      },
+      {
+        "copy": 29,
+        "count": 5
+      }
+    ],
+    "eh": [],
+    "init": true,
+    "max": 2,
+    "oldCount": 34
+  },
+  {
+    "method": "System.Void LandTile::OnNationAttack()",
+    "code": [
+      {
+        "copy": 0,
+        "count": 2
+      },
+      {
+        "copy": 2,
+        "target": 4
+      },
+      {
+        "copy": 3,
+        "count": 3
+      },
+      {
+        "copy": 6,
+        "target": 11
+      },
+      {
+        "copy": 7,
+        "count": 3
+      },
+      {
+        "copy": 10,
+        "target": 12
+      },
+      {
+        "copy": 11,
+        "count": 7
+      },
+      {
+        "copy": 18,
+        "target": 38
+      },
+      {
+        "copy": 19
+      },
+      {
+        "op": "ldarg.0",
+        "k": "None",
+        "v": null
+      },
+      {
+        "copy": 20,
+        "count": 3
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Void Campaign::Attempt(LandTile,LandTile,Nation)"
+      },
+      {
+        "copy": 24,
+        "count": 2
+      },
+      {
+        "copy": 26,
+        "target": 38
+      },
+      {
+        "copy": 27,
+        "count": 11
+      }
+    ],
+    "eh": [],
+    "init": true,
+    "max": 3,
+    "oldCount": 38
+  },
+  {
+    "method": "System.Boolean FileDataHandler::Save(DataCollection,System.Boolean)",
+    "code": [
+      {
+        "copy": 0,
+        "count": 3
+      },
+      {
+        "copy": 3,
+        "target": 9
+      },
+      {
+        "copy": 4,
+        "count": 6
+      },
+      {
+        "copy": 10,
+        "target": 22
+      },
+      {
+        "copy": 11,
+        "count": 10
+      },
+      {
+        "copy": 21,
+        "target": 29
+      },
+      {
+        "copy": 22,
+        "count": 16
+      },
+      {
+        "op": "ldarg.1",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "ldfld",
+        "k": "FieldDefinition",
+        "v": "GameData DataCollection::gameData"
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.String MilitaryState::Write(System.String,GameData)"
+      },
+      {
+        "copy": 38,
+        "count": 11
+      },
+      {
+        "copy": 49,
+        "target": 58
+      },
+      {
+        "copy": 50
+      },
+      {
+        "copy": 51,
+        "target": 57
+      },
+      {
+        "copy": 52,
+        "count": 3
+      },
+      {
+        "copy": 55,
+        "target": 64
+      },
+      {
+        "copy": 56
+      },
+      {
+        "copy": 57,
+        "target": 63
+      },
+      {
+        "copy": 58,
+        "count": 7
+      },
+      {
+        "copy": 65,
+        "target": 143
+      },
+      {
+        "copy": 66,
+        "count": 11
+      },
+      {
+        "copy": 77,
+        "target": 143
+      },
+      {
+        "copy": 78,
+        "count": 4
+      },
+      {
+        "copy": 82,
+        "target": 113
+      },
+      {
+        "copy": 83,
+        "count": 18
+      },
+      {
+        "copy": 101,
+        "target": 109
+      },
+      {
+        "copy": 102,
+        "count": 12
+      },
+      {
+        "copy": 114,
+        "target": 86
+      },
+      {
+        "copy": 115,
+        "count": 13
+      },
+      {
+        "copy": 128,
+        "target": 137
+      },
+      {
+        "copy": 129
+      },
+      {
+        "copy": 130,
+        "target": 136
+      },
+      {
+        "copy": 131,
+        "count": 3
+      },
+      {
+        "copy": 134,
+        "target": 143
+      },
+      {
+        "copy": 135
+      },
+      {
+        "copy": 136,
+        "target": 142
+      },
+      {
+        "copy": 137,
+        "count": 9
+      },
+      {
+        "copy": 146,
+        "target": 158
+      },
+      {
+        "copy": 147,
+        "count": 7
+      },
+      {
+        "copy": 154,
+        "target": 158
+      },
+      {
+        "copy": 155,
+        "count": 2
+      }
+    ],
+    "eh": [
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 49,
+        "TryEnd": 53,
+        "HandlerStart": 53,
+        "HandlerEnd": 58,
+        "FilterStart": -1
+      },
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 46,
+        "TryEnd": 59,
+        "HandlerStart": 59,
+        "HandlerEnd": 64,
+        "FilterStart": -1
+      },
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 128,
+        "TryEnd": 132,
+        "HandlerStart": 132,
+        "HandlerEnd": 137,
+        "FilterStart": -1
+      },
+      {
+        "type": "Finally",
+        "catch": null,
+        "TryStart": 125,
+        "TryEnd": 138,
+        "HandlerStart": 138,
+        "HandlerEnd": 143,
+        "FilterStart": -1
+      },
+      {
+        "type": "Catch",
+        "catch": "System.Exception",
+        "TryStart": 30,
+        "TryEnd": 150,
+        "HandlerStart": 150,
+        "HandlerEnd": 158,
+        "FilterStart": -1
+      }
+    ],
+    "init": true,
+    "max": 5,
+    "oldCount": 157
+  },
+  {
+    "method": "System.Void StatsManager::SetNationRowData(Nation,UnityEngine.GameObject)",
+    "code": [
+      {
+        "copy": 0,
+        "count": 33
+      },
+      {
+        "copy": 33,
+        "target": 38
+      },
+      {
+        "copy": 34,
+        "count": 3
+      },
+      {
+        "copy": 37,
+        "target": 39
+      },
+      {
+        "copy": 38,
+        "count": 18
+      },
+      {
+        "copy": 56,
+        "target": 61
+      },
+      {
+        "copy": 57,
+        "count": 3
+      },
+      {
+        "copy": 60,
+        "target": 66
+      },
+      {
+        "copy": 61,
+        "count": 11
+      },
+      {
+        "copy": 72,
+        "target": 77
+      },
+      {
+        "copy": 73,
+        "count": 3
+      },
+      {
+        "copy": 76,
+        "target": 78
+      },
+      {
+        "copy": 77,
+        "count": 2
+      },
+      {
+        "op": "ldarg.1",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "ldarg.2",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "ldarg.0",
+        "k": "None",
+        "v": null
+      },
+      {
+        "op": "ldfld",
+        "k": "FieldDefinition",
+        "v": "StatsManager/GraphType StatsManager::activeGraph"
+      },
+      {
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.Void Prestige::Row(Nation,UnityEngine.GameObject,System.Int32)"
+      },
+      {
+        "copy": 79,
+        "count": 4
+      },
+      {
+        "copy": 83,
+        "target": [
+          90,
+          120,
+          150,
+          179,
+          209,
+          340,
+          340,
+          239,
+          274,
+          306
+        ]
+      },
+      {
+        "copy": 84,
+        "count": 252
+      }
+    ],
+    "eh": [],
+    "init": true,
+    "max": 5,
+    "oldCount": 336
+  }
+]

@@ -1,0 +1,6 @@
+# Population data attribution and scope
+- UN DESA Population Division, World Population Prospects 2024, medium scenario, January 1 2026 national and area population (projection). https://population.un.org/wpp/ ; original bulk CSV: https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz
+- World Bank WDI SP.URB.TOTL.IN.ZS, 2025, CC BY 4.0. https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS . Some territories lack urbanisation data; use a neutral 55% estimate, not a claimed statistic.
+- US Census Bureau Vintage 2025 state population totals, July 1 2025. https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv
+- Verified premade scenario identities are year, dimensions, nation count, premade source; unpublished generic/custom maps never activate named data. For regional cropped countries, the shares are game estimates based on overlapping named settlements, with Russia Europe/Asia approximations; all other unmatched entities use geography. Historical maps are generic because historical borders and colonial populations are not directly equivalent to the current geography.
+- No real GDP data used. All economic output is simulated. National/area data are geographical game inputs, not positions on political status.
