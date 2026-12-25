@@ -24,3 +24,15 @@
 - Main game native assembly differs from V13 only in StatsManager.SetupDropdown (localized menu call). 2723 instruction streams, branch targets, variable types and exception ranges match the V13.1 release-built native patch.
 - 8/8 console test suites pass. Clean setup, V13 managed upgrade, repeated installation, and byte-exact uninstall verified. Earlier hand-installed V13 on owner's computer was migrated with verified original backup, then upgraded successfully. No public release.
 - V13.1 EXE SHA-256: 892564395E659549FF3F934A0FE323D512F66F1C794114B82A883578CD77509C
+
+## V13.1.1 maintenance
+- Restructured source by responsibility; split economy model, persistence and taxation, ranking layout/rendering, installer core and UI. One installer transaction path; test-only command handlers are excluded from the release build.
+- Syntax/token-preserving formatting and descriptive local names. Native hook names and saves unchanged.
+- Compiled comparison against V13.1: 234 mod methods and 2,723 game methods, zero instruction-stream, branch, local-type or exception-range differences.
+- 8/8 console tests; clean-copy upgrade and byte-exact uninstall; 15-language installer QA and current local install verified. This maintenance release introduces no new gameplay rules.
+- EXE SHA-256: A094C9FC6FC5532D920E77BF6DD2DA938FD1F7AE985105708A152919EC75925C
+
+## V13.2
+- Shared population/productivity, fiscal support and territorial quality model across modern, historical and custom maps. Country tiers adapt to score distributions; subject contribution is capped. No country-specific prestige bonus.
+- Four isolated Unity scenario runs (2026, 1792, 908, custom): 8, 8, 6 and 12 great powers respectively. Ranking and GDP views captured; modern and 1792 advanced the simulation. Game combat AI is unchanged; rankings are approximate, not historical economic datasets.
+- Release installer upgraded a V13.1.1 clone, passed all 9 tests and restored the original native DLL byte-for-byte on uninstall. Packaged helper SHA-256 matches the four-map tested build.
