@@ -1,4 +1,4 @@
-
+﻿
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
@@ -141,7 +141,7 @@ public static class Economy
     public static void TaxTooltip(TooltipTrigger tip,BonusHit hit)
     {
         if(tip==null||!(hit.bonus is Bonus_Land))return;
-        tip.content_key="";tip.content="GDP 税收 / GDP Tax\n各国年度经济产值折算为每轮财政金币；农业、工业和服务业共同影响税收。";
+        tip.content_key="";tip.content=ModLoc.T("GDP 税收 / GDP Tax\n各国年度经济产值折算为每轮财政金币；农业、工业和服务业共同影响税收。");
     }
     public static List<Nation> Sort(List<Nation> source,int mode)
     {
@@ -150,10 +150,7 @@ public static class Economy
     }
     public static string Compact(double value)
     {
-        if(value>=1e12)return (value/1e12).ToString("0.00")+" 万亿";
-        if(value>=1e8)return (value/1e8).ToString("0.00")+" 亿";
-        if(value>=1e4)return (value/1e4).ToString("0.0")+" 万";
-        return value.ToString("N0");
+        return ModLoc.Compact(value);
     }
 }
 

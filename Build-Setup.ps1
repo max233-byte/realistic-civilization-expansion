@@ -20,7 +20,8 @@ if(!(Test-Path -LiteralPath $cecil)){
 }
 if((Get-FileHash -LiteralPath $cecil).Hash -ne $expected){throw 'Mono.Cecil dependency hash mismatch'}
 $csc="$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-$exe=Join-Path $work 'ConflictBalance-Setup-v13.exe'
+$exe=Join-Path $work 'ConflictBalance-Setup-v13.1.exe'
 & $csc /nologo /target:winexe /optimize+ /platform:anycpu "/out:$exe" "/r:$cecil" /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Web.Extensions.dll "/resource:$cecil,Mono.Cecil.dll" "/resource:$rules,ConflictBalance.dll" "/resource:$PSScriptRoot\tools\patch.json,patch.json" "/resource:$PSScriptRoot\installer\THIRD-PARTY-NOTICES.txt,THIRD-PARTY-NOTICES.txt" (Get-ChildItem -LiteralPath "$PSScriptRoot\installer" -Filter '*.cs' -File|ForEach-Object FullName)
 if($LASTEXITCODE){throw 'Setup build failed'}
 Get-FileHash -LiteralPath $exe
+

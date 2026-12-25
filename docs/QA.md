@@ -16,3 +16,11 @@
 - EXE-generated native assembly compared with the tested V13: all 2,723 instruction streams, local types, branch targets and exception handler ranges match. Installer UI preview checked visually. No game binary embedded in setup. Mono.Cecil 0.11.6 net40 and own helper are embedded; third-party MIT license accessible in the UI. UAC fallback implemented, not exercised on a protected directory.
 - Setup SHA-256: FF350D8819146780D6E248140EF658FBAB5F4BEDE48B6CE909ABE10340736766
 
+
+## V13.1 localization
+- Verified native enum: 15 selectable languages, 97 game text keys (including base Chinese), 36 installer strings (540 non-empty locale entries). Spanish/Latin Spanish share vocabulary but use separate number cultures.
+- Actual Unity QA: 61 checks PASS across 15 languages, including dropdown live refresh, prestige and GDP title/opening. 45 real screenshots across rank, GDP and hover. Revised overlapping text in tier totals and population card, split economic status labels/values; re-rendered after fixes. Country names and map strings remain owned by the base game and can remain in the scenario's original language on mid-game switches. The test did not persist the user's language setting.
+- WinForms setup: system language detection, explicit language menu using native language names, current selection and translated action/status/error messages. Previewed in all 15 languages and rechecked the final visible selector; English, Russian and Japanese glyph rendering verified. Technical fallback details may remain English.
+- Main game native assembly differs from V13 only in StatsManager.SetupDropdown (localized menu call). 2723 instruction streams, branch targets, variable types and exception ranges match the V13.1 release-built native patch.
+- 8/8 console test suites pass. Clean setup, V13 managed upgrade, repeated installation, and byte-exact uninstall verified. Earlier hand-installed V13 on owner's computer was migrated with verified original backup, then upgraded successfully. No public release.
+- V13.1 EXE SHA-256: 892564395E659549FF3F934A0FE323D512F66F1C794114B82A883578CD77509C

@@ -17,8 +17,8 @@ public sealed class WorldRankPanel : MonoBehaviour
         Blue = new Color32(136,180,208,255), Rust = new Color32(198,132,97,255);
     static readonly Color[] TierColors = {new Color32(174,154,140,255), Rust, Blue, Brass};
     static readonly Color[] MetricColors = {Brass, new Color32(206,118,95,255), Green, Blue};
-    static readonly string[] MetricNames = {"经济实力","军事力量","国土与城市","属国贡献"};
-    static readonly string[] Titles = {"弱小政权","次要政权","主要政权","列强"};
+    static readonly string[] MetricNames={"经济实力","军事力量","国土与城市","属国贡献"};
+    static readonly string[] Titles={"弱小政权","次要政权","主要政权","列强"};
     static Sprite frameSprite;
     TMP_FontAsset font; Material fontMaterial;
     RectTransform panel, content;
@@ -28,8 +28,9 @@ public sealed class WorldRankPanel : MonoBehaviour
     readonly Image[] modeImages=new Image[3];
     readonly Dictionary<Nation,int> positions=new Dictionary<Nation,int>();
     int mode=0;
+    int builtLanguage;
     TMP_Text totalLabel, nameLabel, rankLabel, tierLabel, scoreLabel, compareLabel, noteLabel, noRows;
-    TMP_Text[] counts = new TMP_Text[4], metrics = new TMP_Text[4], metricPercent = new TMP_Text[4], thresholdLabels=new TMP_Text[3];
+    TMP_Text[] counts = new TMP_Text[4], metrics = new TMP_Text[4], metricPercent = new TMP_Text[4], thresholdLabels=new TMP_Text[3], thresholdNames=new TMP_Text[3];
     Image[] fills=new Image[4], tierMarks=new Image[3], filterImages=new Image[5];
     TMP_Text[] filterLabels=new TMP_Text[5];
     RawImage detailFlag;
@@ -78,7 +79,7 @@ public sealed class WorldRankPanel : MonoBehaviour
     {
         var o=Box(p,name,x,y,w,h);var t=o.gameObject.AddComponent<TextMeshProUGUI>();
         t.font=font;if(fontMaterial!=null)t.fontSharedMaterial=fontMaterial;
-        t.text=value;t.color=color;t.fontSize=size;t.fontSizeMax=size;t.fontSizeMin=size*.75f;t.enableAutoSizing=true;
+        t.text=value;t.color=color;t.fontSize=size;t.fontSizeMax=size;t.fontSizeMin=Mathf.Max(11,size*.58f);t.enableAutoSizing=true;
         t.textWrappingMode=TextWrappingModes.NoWrap;t.overflowMode=TextOverflowModes.Ellipsis;
         t.alignment=align;t.richText=false;t.raycastTarget=false;
         t.fontStyle=bold?FontStyles.Bold:FontStyles.Normal;return t;
@@ -131,7 +132,7 @@ public sealed class WorldRankPanel : MonoBehaviour
     }
     void Build(TMP_Text template)
     {
-        currentWorld=Map.grid; font=template.font;fontMaterial=template.fontSharedMaterial;
+        currentWorld=Map.grid; builtLanguage=ModLoc.Language; font=template.font;fontMaterial=template.fontSharedMaterial;
         var canvas=GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=300;
         var scaler=GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution=new Vector2(1920,1080);scaler.screenMatchMode=CanvasScaler.ScreenMatchMode.Expand;
@@ -141,62 +142,63 @@ public sealed class WorldRankPanel : MonoBehaviour
         panel.anchorMin=panel.anchorMax=new Vector2(.5f,.5f);panel.pivot=new Vector2(.5f,.5f);panel.anchoredPosition=Vector2.zero;
         Surface(panel,"Header",22,20,W-44,82,new Color32(76,48,39,255));
         Surface(panel,"Header gold edge",22,100,W-44,3,Brass);
-        titleLabel=Text(panel,"Title","世界综合国力排名",42,25,850,43,33,Cream,TextAlignmentOptions.MidlineLeft,true);
-        totalLabel=Text(panel,"World summary","",44,69,1000,26,18,Muted);
+        titleLabel=Text(panel,"Title",ModLoc.T("世界综合国力排名"),42,25,710,43,33,Cream,TextAlignmentOptions.MidlineLeft,true);
+        totalLabel=Text(panel,"World summary","",44,69,715,26,18,Muted);
         TextMeshProUGUI ignore;
-        var names=new[]{"综合国力","GDP 总量","人均 GDP"};
+        var names=new[]{ModLoc.T("综合国力"),ModLoc.T("GDP 总量"),ModLoc.T("人均 GDP")};
         for(int i=0;i<3;i++){int v=i;var b=ButtonAt(panel,"Ranking mode "+i,names[i],770+i*137,38,128,42,Paper,()=>ChangeMode(v),out ignore);modeImages[i]=b.targetGraphic as Image;modeLabels[i]=ignore;}
-        ButtonAt(panel,"Close","关闭  ×",W-154,38,110,42,Wood,ClosePanel,out ignore);
+        ButtonAt(panel,"Close",ModLoc.T("关闭  ×"),W-154,38,110,42,Wood,ClosePanel,out ignore);
         float left=34,right=852;
         for(int i=0;i<4;i++){
             float x=left+i*198;
             var card=Surface(panel,"Tier total "+i,x,116,185,55,Dark);
             Surface(card.transform,"Tier marker",0,0,5,55,TierColors[3-i]);
-            Text(card.transform,"Tier name",Titles[3-i],12,5,120,23,17,TierColors[3-i],TextAlignmentOptions.MidlineLeft,true);
-            counts[3-i]=Text(card.transform,"Tier count","0",117,5,59,43,29,Cream,TextAlignmentOptions.MidlineRight,true);
+            Text(card.transform,"Tier name",ModLoc.T(Titles[3-i]),12,4,164,20,16,TierColors[3-i],TextAlignmentOptions.MidlineLeft,true);
+            counts[3-i]=Text(card.transform,"Tier count","0",12,24,164,28,25,Cream,TextAlignmentOptions.MidlineRight,true);
         }
         var side=Surface(panel,"National dossier",right,116,454,656,Dark);
         Surface(side.transform,"Dossier header",0,0,454,44,Wood);
-        dossierTitle=Text(side.transform,"Dossier title","国家国力档案",16,0,425,44,22,Cream,TextAlignmentOptions.MidlineLeft,true);
+        dossierTitle=Text(side.transform,"Dossier title",ModLoc.T("国家国力档案"),16,0,425,44,22,Cream,TextAlignmentOptions.MidlineLeft,true);
         detailFlag=Flag(side.transform,"Selected flag",19,64,100,60);
         nameLabel=Text(side.transform,"Selected name","",137,57,302,39,28,Cream,TextAlignmentOptions.MidlineLeft,true);
         rankLabel=Text(side.transform,"World position","",137,97,300,25,17,Muted);
         Surface(side.transform,"Selected tier badge",20,140,150,35,Paper);
         tierLabel=Text(side.transform,"Tier badge","",20,140,150,35,19,Brass,TextAlignmentOptions.Center,true);
         Surface(side.transform,"Score underline",20,222,414,2,Wood);
-        scoreCaption=Text(side.transform,"Prestige caption","综合威望",185,138,249,26,17,Muted,TextAlignmentOptions.MidlineRight);
+        scoreCaption=Text(side.transform,"Prestige caption",ModLoc.T("综合威望"),185,138,249,26,17,Muted,TextAlignmentOptions.MidlineRight);
         scoreLabel=Text(side.transform,"National prestige","",173,164,259,53,40,Brass,TextAlignmentOptions.MidlineRight,true);
         compareLabel=Text(side.transform,"Comparison","",20,230,414,26,17,Muted);
-        breakdownTitle=Text(side.transform,"Breakdown title","威望构成",20,262,414,27,20,Cream,TextAlignmentOptions.MidlineLeft,true);
+        breakdownTitle=Text(side.transform,"Breakdown title",ModLoc.T("威望构成"),20,262,414,27,20,Cream,TextAlignmentOptions.MidlineLeft,true);
         for(int i=0;i<4;i++){
             float y=300+i*49;
             Surface(side.transform,"Metric key "+i,20,y+4,5,20,MetricColors[i]);
-            metricNames[i]=Text(side.transform,"Metric name "+i,MetricNames[i],31,y,171,27,17,Cream);
+            metricNames[i]=Text(side.transform,"Metric name "+i,ModLoc.T(MetricNames[i]),31,y,171,27,17,Cream);
             metrics[i]=Text(side.transform,"Metric score "+i,"",215,y,105,27,19,MetricColors[i],TextAlignmentOptions.MidlineRight,true);
             metricPercent[i]=Text(side.transform,"Metric percent "+i,"",326,y,108,27,15,Muted,TextAlignmentOptions.MidlineRight);
             Surface(side.transform,"Metric track "+i,20,y+29,414,10,Ink);
             fills[i]=Surface(side.transform,"Metric fill "+i,20,y+29,414,10,MetricColors[i]);
         }
         Surface(side.transform,"Threshold separator",20,500,414,2,Wood);
-        thresholdTitle=Text(side.transform,"Threshold heading","国家等级门槛",20,509,414,30,19,Cream,TextAlignmentOptions.MidlineLeft,true);
+        thresholdTitle=Text(side.transform,"Threshold heading",ModLoc.T("国家等级门槛"),20,509,414,30,19,Cream,TextAlignmentOptions.MidlineLeft,true);
         for(int i=0;i<3;i++){
             float x=20+i*140;
             tierMarks[i]=Surface(side.transform,"Threshold "+i,x,543,132,42,Paper);
             Surface(tierMarks[i].transform,"Tier color",0,0,132,2,TierColors[3-i]);
-            thresholdLabels[i]=Text(tierMarks[i].transform,"Threshold value","",4,2,124,38,16,TierColors[3-i],TextAlignmentOptions.Center,true);
+            thresholdNames[i]=Text(tierMarks[i].transform,"Threshold name","",4,3,124,17,14,Muted,TextAlignmentOptions.Center);
+            thresholdLabels[i]=Text(tierMarks[i].transform,"Threshold value","",4,20,124,21,17,TierColors[3-i],TextAlignmentOptions.Center,true);
         }
         noteLabel=Text(side.transform,"Rank note","",20,592,414,24,15,Muted);
-        ButtonAt(side.transform,"Locate nation","在地图上定位",20,622,414,30,Wood,Locate,out ignore);
+        ButtonAt(side.transform,"Locate nation",ModLoc.T("在地图上定位"),20,622,414,30,Wood,Locate,out ignore);
         var labels=new[]{"全部","列强","主要政权","次要政权","弱小政权"};
         for(int i=0;i<5;i++){int f=i==0?-1:4-i;float x=left+i*160;
-            var b=ButtonAt(panel,"Filter "+labels[i],labels[i],x,185,151,34,Paper,()=>ChangeFilter(f),out ignore);
-            filterImages[i]=b.targetGraphic as Image;filterLabels[i]=ignore;
+            var b=ButtonAt(panel,"Filter "+labels[i],ModLoc.T(labels[i]),x,185,151,34,Paper,()=>ChangeFilter(f),out ignore);
+            ignore.textWrappingMode=TextWrappingModes.Normal;ignore.fontSizeMin=12;filterImages[i]=b.targetGraphic as Image;filterLabels[i]=ignore;
         }
         var head=Surface(panel,"Column headings",left,234,790,36,Wood);
-        Text(head.transform,"Rank header","名次",7,0,69,36,17,Cream,TextAlignmentOptions.Center,true);
-        Text(head.transform,"Country header","国家",87,0,356,36,17,Cream,TextAlignmentOptions.MidlineLeft,true);
-        columnScore=Text(head.transform,"Prestige header","威望",449,0,126,36,17,Brass,TextAlignmentOptions.MidlineRight,true);
-        Text(head.transform,"Rank tier header","国家等级",603,0,173,36,17,Cream,TextAlignmentOptions.Center,true);
+        Text(head.transform,"Rank header",ModLoc.T("名次"),7,0,69,36,17,Cream,TextAlignmentOptions.Center,true);
+        Text(head.transform,"Country header",ModLoc.T("国家"),87,0,356,36,17,Cream,TextAlignmentOptions.MidlineLeft,true);
+        columnScore=Text(head.transform,"Prestige header",ModLoc.T("威望"),449,0,126,36,17,Brass,TextAlignmentOptions.MidlineRight,true);
+        Text(head.transform,"Rank tier header",ModLoc.T("国家等级"),603,0,173,36,17,Cream,TextAlignmentOptions.Center,true);
         var sc=Surface(panel,"Rank list frame",left,271,790,501,Ink,true);
         scroll=sc.gameObject.AddComponent<ScrollRect>();scroll.horizontal=false;scroll.vertical=true;
         scroll.movementType=ScrollRect.MovementType.Clamped;scroll.scrollSensitivity=42;scroll.inertia=false;
@@ -208,8 +210,8 @@ public sealed class WorldRankPanel : MonoBehaviour
         var tr=thumb.rectTransform;tr.anchorMin=Vector2.zero;tr.anchorMax=Vector2.one;tr.sizeDelta=Vector2.zero;tr.anchoredPosition=Vector2.zero;
         var sb=track.gameObject.AddComponent<Scrollbar>();sb.targetGraphic=thumb;sb.handleRect=tr;
         sb.direction=Scrollbar.Direction.BottomToTop;scroll.verticalScrollbar=sb;scroll.verticalScrollbarVisibility=ScrollRect.ScrollbarVisibility.AutoHide;
-        noRows=Text(viewport.transform,"No countries","此等级暂无国家",6,15,755,56,21,Muted,TextAlignmentOptions.Center);
-        footerLabel=Text(panel,"Footer","综合威望按实际国力排序 · 筛选不会改变世界名次 · ESC 返回地图",35,781,1265,25,16,Muted,TextAlignmentOptions.Center);
+        noRows=Text(viewport.transform,"No countries",ModLoc.T("此等级暂无国家"),6,15,755,56,21,Muted,TextAlignmentOptions.Center);
+        footerLabel=Text(panel,"Footer",ModLoc.T("综合威望按实际国力排序 · 筛选不会改变世界名次 · ESC 返回地图"),35,781,1265,25,16,Muted,TextAlignmentOptions.Center);
         inputOwner=Inputs.Instance;if(inputOwner!=null&&!inputOwner.movementBlockers.Contains(this))inputOwner.movementBlockers.Add(this);
         Refresh(true);
     }
@@ -245,7 +247,7 @@ public sealed class WorldRankPanel : MonoBehaviour
     int WorldPosition(Nation n){int value;return positions.TryGetValue(n,out value)?value:0;}
     void Update()
     {
-        if(currentWorld!=Map.grid || Session.Instance==null){ClosePanel();return;}
+        if(currentWorld!=Map.grid || Session.Instance==null || builtLanguage!=ModLoc.Language){ClosePanel();return;}
         if(Time.unscaledTime>=nextRefresh)Refresh(false);
         else BindRows(false);
     }
@@ -254,11 +256,11 @@ public sealed class WorldRankPanel : MonoBehaviour
         nextRefresh=Time.unscaledTime+1;
         ordered=Economy.Sort(Prestige.Rank(),mode);
         positions.Clear();for(int i=0;i<ordered.Count;i++)positions[ordered[i]]=i+1;
-        titleLabel.text=mode==0?"世界综合国力排名":mode==1?"世界 GDP 总量排名":"世界人均 GDP 排名";columnScore.text=mode==0?"威望":mode==1?"年度 GDP":"人均 GDP";footerLabel.text=mode==0?"综合威望按实际国力排序 · 筛选不会改变世界名次 · ESC 返回地图":"GDP 为游戏内年度经济单位 · 不等同于现实货币 · ESC 返回地图";
+        titleLabel.text=mode==0?ModLoc.T("世界综合国力排名"):mode==1?ModLoc.T("世界 GDP 总量排名"):ModLoc.T("世界人均 GDP 排名");columnScore.text=mode==0?ModLoc.T("威望"):mode==1?ModLoc.T("年度 GDP"):ModLoc.T("人均 GDP");footerLabel.text=mode==0?ModLoc.T("综合威望按实际国力排序 · 筛选不会改变世界名次 · ESC 返回地图"):ModLoc.T("GDP 为游戏内年度经济单位 · 不等同于现实货币 · ESC 返回地图");
         for(int i=0;i<3;i++){modeImages[i].color=mode==i?Wood:Dark;modeLabels[i].color=mode==i?Brass:Muted;}
         int[] n=new int[4];
         foreach(var country in ordered){var item=Prestige.Get(country);if(item!=null)n[Mathf.Clamp(item.Tier,0,3)]++;}
-        totalLabel.text=ordered.Count+" 个国家  ·  "+n[3]+" 个列强  ·  "+Geography.Source;
+        totalLabel.text=ordered.Count+ModLoc.T(" 个国家  ·  ")+n[3]+ModLoc.T(" 个列强  ·  ")+ModLoc.T(Geography.Source);
         for(int i=0;i<4;i++)counts[i].text=n[i].ToString();
         RefreshRows(reset);
     }
@@ -290,54 +292,54 @@ public sealed class WorldRankPanel : MonoBehaviour
             var tier=TierColors[e.Tier];bool active=n==selected;
             r.Background.color=active?new Color32(101,70,47,255):(index%2==0?new Color32(67,46,42,255):new Color32(55,39,38,255));
             r.stripe.color=active?Brass:n.color;r.pos.text=WorldPosition(n).ToString("00");r.pos.color=WorldPosition(n)<=3?Brass:Cream;
-            r.name.text=n.name;SetFlag(r.flag,n);r.score.text=mode==0?e.Score.ToString("N1"):mode==1?Economy.Compact(Economy.Get(n).Total):Economy.Get(n).PerCapita.ToString("N0");
+            r.name.text=n.name;SetFlag(r.flag,n);r.score.text=mode==0?e.Score.ToString("N1",ModLoc.Culture):mode==1?Economy.Compact(Economy.Get(n).Total):Economy.Get(n).PerCapita.ToString("N0",ModLoc.Culture);
             r.bar.rectTransform.sizeDelta=new Vector2(max>0?(float)(133*MetricValue(n)/max):0,4);
-            r.badge.color=Color.Lerp(Ink,tier,.25f);r.tier.color=tier;r.tier.text=Titles[e.Tier];
+            r.badge.color=Color.Lerp(Ink,tier,.25f);r.tier.color=tier;r.tier.text=ModLoc.T(Titles[e.Tier]);
         }
     }
     void RenderDetails(double max)
     {
         if(mode!=0){RenderEconomy(max);return;}
-        dossierTitle.text="国家国力档案";scoreCaption.text="综合威望";breakdownTitle.text="威望构成";thresholdTitle.text="国家等级门槛";
-        for(int i=0;i<4;i++)metricNames[i].text=MetricNames[i];
+        dossierTitle.text=ModLoc.T("国家国力档案");scoreCaption.text=ModLoc.T("综合威望");breakdownTitle.text=ModLoc.T("威望构成");thresholdTitle.text=ModLoc.T("国家等级门槛");
+        for(int i=0;i<4;i++)metricNames[i].text=ModLoc.T(MetricNames[i]);
         var e=selected==null?null:Prestige.Get(selected);
         SetFlag(detailFlag,selected);
-        nameLabel.text=e==null?"暂无国家":selected.name;
-        rankLabel.text=e==null?"":("世界第 "+e.Position+" 名 / "+ordered.Count+" 国");
-        tierLabel.text=e==null?"—":Titles[e.Tier];tierLabel.color=e==null?Muted:TierColors[e.Tier];
-        scoreLabel.text=e==null?"—":e.Score.ToString("N1");
-        compareLabel.text=e==null?"":("相对世界第一  "+(max>0?100*e.Score/max:0).ToString("0.0")+"%");
+        nameLabel.text=e==null?ModLoc.T("暂无国家"):selected.name;
+        rankLabel.text=e==null?"":ModLoc.RankLine(e.Position,ordered.Count,true);
+        tierLabel.text=e==null?"—":ModLoc.T(Titles[e.Tier]);tierLabel.color=e==null?Muted:TierColors[e.Tier];
+        scoreLabel.text=e==null?"—":e.Score.ToString("N1",ModLoc.Culture);
+        compareLabel.text=e==null?"":(ModLoc.T("相对世界第一  ")+(max>0?100*e.Score/max:0).ToString("0.0",ModLoc.Culture)+"%");
         double[] v=e==null?new double[4]:new[]{e.Economy,e.Army,e.Territory,e.Subjects};
         for(int i=0;i<4;i++){double fraction=e!=null&&e.Score>0?Math.Max(0,v[i]/e.Score):0;
-            metrics[i].text=v[i].ToString("N1");metricPercent[i].text=(fraction*100).ToString("0.0")+"%";fills[i].rectTransform.sizeDelta=new Vector2((float)(414*fraction),10);}
-        for(int i=0;i<3;i++){int t=3-i;thresholdLabels[i].text=Titles[t]+" "+Prestige.TierThreshold(t).ToString("N1");tierMarks[i].color=e!=null&&e.Tier>=t?Color.Lerp(Paper,TierColors[t],.2f):Paper;}
-        noteLabel.text=e==null?"":selected.liegeId>0?"属国等级受宗主国限制":MilitaryState.For(selected).belowDays>0?
-            "降级宽限期剩余 "+Math.Ceiling(180-MilitaryState.For(selected).belowDays)+" 天":
-            e.Tier<3?"距下一等级 "+Math.Max(0,Prestige.TierThreshold(e.Tier+1)-e.Score).ToString("N1")+" 威望":"已达到最高国家等级";
+            metrics[i].text=v[i].ToString("N1",ModLoc.Culture);metricPercent[i].text=(fraction*100).ToString("0.0",ModLoc.Culture)+"%";fills[i].rectTransform.sizeDelta=new Vector2((float)(414*fraction),10);}
+        for(int i=0;i<3;i++){int t=3-i;thresholdNames[i].text=ModLoc.T(Titles[t]);thresholdLabels[i].text=Prestige.TierThreshold(t).ToString("N1",ModLoc.Culture);tierMarks[i].color=e!=null&&e.Tier>=t?Color.Lerp(Paper,TierColors[t],.2f):Paper;}
+        noteLabel.text=e==null?"":selected.liegeId>0?ModLoc.T("属国等级受宗主国限制"):MilitaryState.For(selected).belowDays>0?
+            ModLoc.T("降级宽限期剩余 ")+Math.Ceiling(180-MilitaryState.For(selected).belowDays)+ModLoc.T(" 天"):
+            e.Tier<3?ModLoc.T("距下一等级 ")+Math.Max(0,Prestige.TierThreshold(e.Tier+1)-e.Score).ToString("N1",ModLoc.Culture)+ModLoc.T(" 威望"):ModLoc.T("已达到最高国家等级");
     }
     void RenderEconomy(double max)
     {
         var e=selected==null?null:Prestige.Get(selected);var g=Economy.Get(selected);
-        SetFlag(detailFlag,selected);dossierTitle.text="国家经济档案";scoreCaption.text=mode==1?"年度 GDP":"人均 GDP";
-        nameLabel.text=e==null?"暂无国家":selected.name;
-        rankLabel.text=e==null?"":("本榜第 "+WorldPosition(selected)+" 名 / "+ordered.Count+" 国");
-        tierLabel.text=e==null?"—":Titles[e.Tier];tierLabel.color=e==null?Muted:TierColors[e.Tier];
-        scoreLabel.text=e==null?"—":mode==1?Economy.Compact(g.Total):g.PerCapita.ToString("N0");
-        compareLabel.text=e==null?"":(mode==1?"人均 GDP "+g.PerCapita.ToString("N0"):"年度 GDP "+Economy.Compact(g.Total))+" · 国内税收 "+Economy.Tax(selected)+"/轮";
-        breakdownTitle.text="GDP 产业构成";thresholdTitle.text="经济状态";
-        string[] labels={"农业","工业","服务业","经济战损"};
+        SetFlag(detailFlag,selected);dossierTitle.text=ModLoc.T("国家经济档案");scoreCaption.text=mode==1?ModLoc.T("年度 GDP"):ModLoc.T("人均 GDP");
+        nameLabel.text=e==null?ModLoc.T("暂无国家"):selected.name;
+        rankLabel.text=e==null?"":ModLoc.RankLine(WorldPosition(selected),ordered.Count,false);
+        tierLabel.text=e==null?"—":ModLoc.T(Titles[e.Tier]);tierLabel.color=e==null?Muted:TierColors[e.Tier];
+        scoreLabel.text=e==null?"—":mode==1?Economy.Compact(g.Total):g.PerCapita.ToString("N0",ModLoc.Culture);
+        compareLabel.text=e==null?"":(mode==1?ModLoc.T("人均 GDP ")+g.PerCapita.ToString("N0",ModLoc.Culture):ModLoc.T("年度 GDP ")+Economy.Compact(g.Total))+ModLoc.T(" · 国内税收 ")+Economy.Tax(selected)+ModLoc.T("/轮");
+        breakdownTitle.text=ModLoc.T("GDP 产业构成");thresholdTitle.text=ModLoc.T("经济状态");
+        string[] labels={ModLoc.T("农业"),ModLoc.T("工业"),ModLoc.T("服务业"),ModLoc.T("经济战损")};
         double[] parts={g.Agriculture,g.Industry,g.Services,g.Damage};
         for(int i=0;i<4;i++){
             metricNames[i].text=labels[i];double frac=i==3?g.Damage:g.Total>0?parts[i]/g.Total:0;
-            metrics[i].text=i==3?(g.Damage*100).ToString("0.0")+"%":Economy.Compact(parts[i]);
-            metricPercent[i].text=i==3?"":(frac*100).ToString("0.0")+"%";
+            metrics[i].text=i==3?(g.Damage*100).ToString("0.0",ModLoc.Culture)+"%":Economy.Compact(parts[i]);
+            metricPercent[i].text=i==3?"":(frac*100).ToString("0.0",ModLoc.Culture)+"%";
             fills[i].rectTransform.sizeDelta=new Vector2((float)(414*Math.Max(0,Math.Min(1,frac))),10);
         }
-        thresholdLabels[0].text="人口 "+Economy.Compact(g.People);
-        thresholdLabels[1].text="发展 "+g.Development.ToString("0.00")+"×";
-        thresholdLabels[2].text="税收 "+Economy.Tax(selected)+"/轮";
+        thresholdNames[0].text=ModLoc.T("人口");thresholdLabels[0].text=Economy.Compact(g.People);
+        thresholdNames[1].text=ModLoc.T("发展");thresholdLabels[1].text=g.Development.ToString("0.00",ModLoc.Culture)+"×";
+        thresholdNames[2].text=ModLoc.T("税收");thresholdLabels[2].text=Economy.Tax(selected)+ModLoc.T("/轮");
         for(int i=0;i<3;i++)tierMarks[i].color=Paper;
-        noteLabel.text=e==null?"":(selected.IsAtWar()?"战时经济":"和平发展")+" · 较上轮 "+g.Growth.ToString("+0.0;-0.0;0.0")+"%";
+        noteLabel.text=e==null?"":(selected.IsAtWar()?ModLoc.T("战时经济"):ModLoc.T("和平发展"))+ModLoc.T(" · 较上轮 ")+g.Growth.ToString("+0.0;-0.0;0.0",ModLoc.Culture)+"%";
     }
     void Locate()
     {
@@ -353,6 +355,8 @@ public sealed class WorldRankPanel : MonoBehaviour
     }
     void OnDestroy(){if(inputOwner!=null)inputOwner.movementBlockers.Remove(this);if(live==this)live=null;}
 }
+
+
 
 
 

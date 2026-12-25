@@ -4,8 +4,8 @@ using UnityEngine.InputSystem;
 
 public static class NationCard
 {
-    private const float Width = 320;
-    private const float Height = 328;
+    private const float Width = 360;
+    private const float Height = 348;
     private static readonly Color Paper = new Color32(55, 38, 33, 251);
     private static readonly Color Header = new Color32(79, 51, 37, 255);
     private static readonly Color White = new Color32(255, 244, 221, 255);
@@ -20,7 +20,7 @@ public static class NationCard
     private static Texture2D CreateFrame()
     {
         // One texel covers two layout units, as on the game's wooden toolbar.
-        const int w = 160, h = 164;
+        const int w = 180, h = 174;
         var px = new Color32[w * h];
         Color32 ink = new Color32(31, 23, 22, 255);
         Color32 shadow = new Color32(65, 42, 32, 255);
@@ -35,16 +35,16 @@ public static class NationCard
                 int dx = Math.Min(x, w - 1 - x);
                 int dy = Math.Min(y, h - 1 - y);
                 int edge = Math.Min(dx, dy);
-                Color32 pixel = (y < 31 || y >= 147) ? Header : Paper;
+                Color32 pixel = (y < 31 || y >= 157) ? Header : Paper;
                 if (edge == 0 || edge == 4) pixel = ink;
                 else if (edge == 1) pixel = y < h - 2 && x < w - 2 ? light : shadow;
                 else if (edge == 2) pixel = grain[((dx < dy ? y : x) / 5 + (dx < dy ? x : y)) % grain.Length];
                 else if (edge == 3) pixel = shadow;
-                else if (y == 31 || y == 147) pixel = ink;
-                else if (y == 32 || y == 148) pixel = wood;
+                else if (y == 31 || y == 157) pixel = ink;
+                else if (y == 32 || y == 158) pixel = wood;
                 else if (y == 68) pixel = shadow;
                 else if (y == 69) pixel = light;
-                else if (x == 79 && y >= 36 && y < 142) pixel = shadow;
+                else if (x == 89 && y >= 36 && y < 152) pixel = shadow;
                 if (dx >= 1 && dx <= 4 && dy >= 1 && dy <= 4)
                     pixel = dx == 2 && dy == 2 ? gold : dx == 3 || dy == 3 ? shadow : wood;
                 px[(h - 1 - y) * w + x] = pixel;
@@ -70,13 +70,14 @@ public static class NationCard
                     return asset.sourceFontFile;
             }
         }
-        return Font.CreateDynamicFontFromOSFont(new[] { "Microsoft YaHei", "SimHei", "Arial" }, 18);
+        return Font.CreateDynamicFontFromOSFont(ModLoc.FontNames(), 18);
     }
 
     private static bool visible = true;
     private static int lastToggle = -1;
     private static GUIStyle text;
     private static Font font;
+    private static int fontLanguage=-1;
     private static readonly GUIContent content = new GUIContent();
     private static float scale;
     private static Rect bounds;
@@ -118,6 +119,7 @@ public static class NationCard
             text.wordWrap = false;
             font = GameFont();
         }
+        if(fontLanguage!=ModLoc.Language){font=GameFont();fontLanguage=ModLoc.Language;}
         if (font != null) text.font = font;
         text.fontStyle = strong ? FontStyle.Bold : FontStyle.Normal;
         text.fontSize = Math.Max(9, (int)Math.Round(size * scale));
@@ -162,20 +164,20 @@ public static class NationCard
 
     private static string Diplomacy(Nation n)
     {
-        string status = n.IsAtWar() ? "交战中 · " + n.GetWarEnemies().Count + " 个敌国" : "和平";
+        string status = n.IsAtWar() ? ModLoc.T("交战中 · ") + n.GetWarEnemies().Count + ModLoc.T(" 个敌国") : ModLoc.T("和平");
         if (n.IsPuppet())
         {
             Nation master = n.liegeId < Events.allNations.Count ? n.GetLiege() : null;
-            status += "  /  附庸" + (master == null ? "" : " · " + master.name);
+            status += ModLoc.T("  /  附庸") + (master == null ? "" : " · " + master.name);
         }
         else if (n.alliance != null)
         {
-            status += n.alliance.inUnion ? "  /  联邦" : "  /  同盟";
+            status += n.alliance.inUnion ? ModLoc.T("  /  联邦") : ModLoc.T("  /  同盟");
             if (!string.IsNullOrEmpty(n.alliance.name)) status += " · " + n.alliance.name;
         }
-        else status += "  /  独立";
+        else status += ModLoc.T("  /  独立");
         if (n.puppetIds != null && n.puppetIds.Count > 0)
-            status += "  /  属国 " + n.puppetIds.Count;
+            status += ModLoc.T("  /  属国 ") + n.puppetIds.Count;
         return status;
     }
 
@@ -183,33 +185,33 @@ public static class NationCard
     {
         if (!n.IsAtWar())
         {
-            if (MilitaryState.For(n).losses > 0) return "战后补员中";
+            if (MilitaryState.For(n).losses > 0) return ModLoc.T("战后补员中");
             if (n.truces != null && Events.Instance != null)
             {
                 int count = 0;
                 foreach (Truce truce in n.truces)
                     if (truce.endDate > Events.Instance.inGameTime) count++;
-                if (count > 0) return "停战协定  ·  " + count + " 国";
+                if (count > 0) return ModLoc.T("停战协定  ·  ") + count + ModLoc.T(" 国");
             }
-            return "未动员";
+            return ModLoc.T("未动员");
         }
         int distance = Campaign.Distance(n, tile);
-        string state = distance < 0 ? "补给中断" : distance > 12 ? "补给线过长" : "补给距离 " + distance + " 格";
-        if (Campaign.Available(n) <= Campaign.Capacity(n) / 4) state += "   兵员不足";
+        string state = distance < 0 ? ModLoc.T("补给中断") : distance > 12 ? ModLoc.T("补给线过长") : ModLoc.T("补给距离 ") + distance + ModLoc.T(" 格");
+        if (Campaign.Available(n) <= Campaign.Capacity(n) / 4) state += ModLoc.T("   兵员不足");
         foreach (War war in n.wars)
-            if (MilitaryState.For(war).peace != 0) return state + "   正在求和";
+            if (MilitaryState.For(war).peace != 0) return state + ModLoc.T("   正在求和");
         return state;
     }
 
     private static string Signed(int amount)
     {
-        return amount.ToString("+#,##0;-#,##0;0");
+        return amount.ToString("+#,##0;-#,##0;0",ModLoc.Culture);
     }
 
     private static void Cell(float x, float y, string title, string value, Color color)
     {
-        Text(x, y, 132, 19, title, 13, Muted);
-        Text(x, y + 18, 132, 25, value, 18, color, true);
+        Text(x, y, 154, 19, title, 13, Muted);
+        Text(x, y + 18, 154, 25, value, 18, color, true);
     }
 
     private static void DrawCountry(Nation n, LandTile tile)
@@ -229,26 +231,26 @@ public static class NationCard
         {
             Text(21, 14, 38, 36, "—", 18, White);
         }
-        Text(79, 9, 222, 26, n.name, 19, White, true);
-        Text(79, 34, 222, 20, Diplomacy(n), 13, n.IsAtWar() ? WarColor : Peace);
+        Text(79, 9, 262, 26, n.name, 19, White, true);
+        Text(79, 34, 262, 20, Diplomacy(n), 13, n.IsAtWar() ? WarColor : Peace);
         int gross, net;
         Income(n, out gross, out net);
-        Cell(18, 69, "总收入 / 每轮", Signed(gross), Money);
-        Cell(170, 69, "GDP税收 / 每轮", Signed(Population.Revenue(n)), Money);
-        Text(18, 111, 136, 20, "净收支  " + Signed(net), 13, net < 0 ? WarColor : Muted);
-        Text(170, 111, 136, 20, "税后净收入  " + Signed(Campaign.NetIncome(n)), 13, Muted);
-        Cell(14, 144, "地块人口", Population.Residents(tile).ToString("N0"), People);
+        Cell(18, 69, ModLoc.T("总收入 / 每轮"), Signed(gross), Money);
+        Cell(190, 69, ModLoc.T("GDP税收 / 每轮"), Signed(Population.Revenue(n)), Money);
+        Text(18, 111, 156, 20, ModLoc.T("净收支  ") + Signed(net), 13, net < 0 ? WarColor : Muted);
+        Text(190, 111, 156, 20, ModLoc.T("税后净收入  ") + Signed(Campaign.NetIncome(n)), 13, Muted);
+        Cell(14, 144, ModLoc.T("地块人口"), Population.Residents(tile).ToString("N0",ModLoc.Culture), People);
         long people = Population.Total(n);
         long growth = Population.Growth(n);
-        string change = growth.ToString("+#,##0;-#,##0;0");
-        Cell(172, 144, "全国人口", people.ToString("N0"), People);
-        Text(228, 144, 76, 19, "自然 " + change, 12, growth < 0 ? WarColor : Peace, false, true);
-        Cell(14, 193, "可用兵员 / 上限", Campaign.Available(n).ToString("N0") + " / " + Campaign.Capacity(n).ToString("N0"), White);
-        Cell(172, 193, "已动员", Campaign.Mobilized(n).ToString("N0"), White);
+        string change = growth.ToString("+#,##0;-#,##0;0",ModLoc.Culture);
+        Cell(190, 144, ModLoc.T("全国人口"), people.ToString("N0",ModLoc.Culture), People);
+        Text(190, 184, 154, 17, ModLoc.T("自然 ") + change, 12, growth < 0 ? WarColor : Peace, false, true);
+        Cell(14, 211, ModLoc.T("可用兵员 / 上限"), Campaign.Available(n).ToString("N0",ModLoc.Culture) + " / " + Campaign.Capacity(n).ToString("N0",ModLoc.Culture), White);
+        Cell(190, 211, ModLoc.T("已动员"), Campaign.Mobilized(n).ToString("N0",ModLoc.Culture), White);
         var gdp=Economy.Get(n);
-        Cell(14, 242, "年度 GDP", Economy.Compact(gdp.Total), Money);
-        Cell(172, 242, "人均 GDP", gdp.PerCapita.ToString("N0"), Money);
-        Text(18, 298, 284, 21, Detail(n, tile), 14, n.IsAtWar() ? WarColor : Muted);
+        Cell(14, 260, ModLoc.T("年度 GDP"), Economy.Compact(gdp.Total), Money);
+        Cell(190, 260, ModLoc.T("人均 GDP"), gdp.PerCapita.ToString("N0",ModLoc.Culture), Money);
+        Text(18, 318, 324, 21, Detail(n, tile), 14, n.IsAtWar() ? WarColor : Muted);
     }
 
     public static void Draw(Inputs inputs, MapUtils.ClickTarget target)
@@ -277,13 +279,15 @@ public static class NationCard
             {
                 Fill(0, 0, width, height, Header);
                 Fill(3, 3, width - 6, height - 6, Paper);
-                Text(12, 0, 156, height, "地块人口  " + Population.Residents(tile).ToString("N0"), 15, People);
+                Text(12, 0, 156, height, ModLoc.T("地块人口  ") + Population.Residents(tile).ToString("N0",ModLoc.Culture), 15, People);
             }
             else DrawCountry(n, tile);
         }
         finally { GUI.color = previous; }
     }
 }
+
+
 
 
 

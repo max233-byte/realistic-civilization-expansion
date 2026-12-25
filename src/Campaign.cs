@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
@@ -223,17 +223,17 @@ public static class Campaign
 
     public static string Status(Nation n, LandTile tile)
     {
-        string label = "兵员 " + Available(n).ToString("N0") + "/" + Capacity(n).ToString("N0");
-        if (!n.IsAtWar()) return label + (MilitaryState.For(n).losses > 0 ? "  补员中" : "  和平");
+        string label = ModLoc.T("兵员 ") + Available(n).ToString("N0",ModLoc.Culture) + "/" + Capacity(n).ToString("N0",ModLoc.Culture);
+        if (!n.IsAtWar()) return label + (MilitaryState.For(n).losses > 0 ? ModLoc.T("  补员中") : ModLoc.T("  和平"));
         int distance = tile == null ? 0 : Distance(n, tile);
-        label += "  已动员 " + Mobilized(n).ToString("N0");
-        if (Available(n) <= Capacity(n) / 4) label += "  兵员不足";
-        if (distance < 0) label += "  补给中断";
-        else if (distance > 12) label += "  补给线过长";
-        else if (tile != null) label += "  补给距离 " + distance;
-        if (MilitaryState.For(n).supplyCost > 0) label += "  补给费 " + MilitaryState.For(n).supplyCost;
+        label += ModLoc.T("  已动员 ") + Mobilized(n).ToString("N0",ModLoc.Culture);
+        if (Available(n) <= Capacity(n) / 4) label += ModLoc.T("  兵员不足");
+        if (distance < 0) label += ModLoc.T("  补给中断");
+        else if (distance > 12) label += ModLoc.T("  补给线过长");
+        else if (tile != null) label += ModLoc.T("  补给距离 ") + distance;
+        if (MilitaryState.For(n).supplyCost > 0) label += ModLoc.T("  补给费 ") + MilitaryState.For(n).supplyCost;
         foreach (War war in n.wars)
-            if (MilitaryState.For(war).peace != 0) return label + "  正在求和";
+            if (MilitaryState.For(war).peace != 0) return label + ModLoc.T("  正在求和");
         return label;
     }
 }

@@ -1,6 +1,6 @@
 # Conflict Balance / 冲突时代：国家模拟增强
 
-非官方《Ages of Conflict: World War Simulator》功能模组，V13。由 Max Miller 的游戏设计需求发展而来。该仓库包含模组自己的 C# 源码、基于准确原版哈希的 IL 修改配方、安装器和测试。**不包含游戏本体、破解文件、Unity 资源、官方程序集、用户存档或第三方工具二进制文件。**
+非官方《Ages of Conflict: World War Simulator》功能模组，V13.1。由 Max Miller 的游戏设计需求发展而来。该仓库包含模组自己的 C# 源码、基于准确原版哈希的 IL 修改配方、安装器和测试。**不包含游戏本体、破解文件、Unity 资源、官方程序集、用户存档或第三方工具二进制文件。**
 
 ## 功能
 
@@ -14,9 +14,9 @@
 
 ## 推荐安装（Windows 10 / 11，双击安装）
 
-1. 从 [Releases](https://github.com/max233-byte/ages-of-conflict-conflict-balance/releases) 下载 ConflictBalance-Setup-v13.exe。
-2. 先关闭游戏，双击安装器。程序会读取 Steam 库位置并自动寻找游戏；找不到时才需要浏览选择目录。
-3. 点击「安装 MOD」。安装器会在本机生成补丁、校验原版版本、保存可恢复备份，并在完成后提示启动游戏。无需安装 Mono、PowerShell 7 或手动复制文件。卸载时打开同一个安装器，点击「卸载 / 恢复原版」。
+1. 从 [Releases](https://github.com/max233-byte/ages-of-conflict-conflict-balance/releases) 下载 ConflictBalance-Setup-v13.1.exe。
+2. 先关闭游戏，双击安装器。右上角可切换 15 种语言（默认识别 Windows 系统语言）。程序会读取 Steam 库位置并自动寻找游戏；找不到时才需要浏览选择目录。
+3. 点击「安装 MOD」或「更新 MOD」。已有向导管理的 V13 可直接升级，保留原版备份。安装器会在本机生成补丁、校验原版版本、保存可恢复备份，并在完成后提示启动游戏。无需安装 Mono、PowerShell 7 或手动复制文件。卸载时打开同一个安装器，点击「卸载 / 恢复原版」。
 4. Windows 自带 .NET Framework 4.x 即可运行；如果系统安全策略要求管理员权限，安装器会提供重新以管理员身份打开的选项。此私有测试构建目前未做代码签名。请仅从本项目的可信发布渠道下载并核对 SHA-256，不要忽略异常安全提示。
 
 旧版手工安装且缺少此安装器的清单时，会识别已安装版本而不冒险重写。需要使用新安装器卸载/重装时，请先备份存档，再通过旧版工具或 Steam 恢复原版。
@@ -44,6 +44,10 @@
 
 使用本机原版游戏、Windows PowerShell 7 和 Mono，运行 Build-Setup.ps1。构建脚本从官方 NuGet 获取并校验 Mono.Cecil 0.11.6 的 .NET Framework 版本；将自有模组程序集、修改配方和 MIT 依赖嵌入单个 EXE。玩家不需要这些开发工具。第三方许可见 [THIRD-PARTY-NOTICES.txt](installer/THIRD-PARTY-NOTICES.txt)。
 
+## 本地化
+
+游戏模组自动跟随原版 15 种语言，安装器允许选择相同语言。西班牙及拉美西班牙语共享本地化用词，数字格式按地区处理。支持英语、德语、法语、意大利语、巴西葡萄牙语、西班牙语、拉美西班牙语、芬兰语、土耳其语、波兰语、俄语、简体中文、乌克兰语、日语和韩语；修改 localization/strings.tsv 与 localization/setup.tsv 后运行对应 Python 生成脚本即可更新字典。原版游戏提供的地图国家名称仍由原游戏处理。
+
 ## 测试
 
        pwsh -NoProfile -ExecutionPolicy Bypass -File .\Test.ps1 -GamePath "D:\SteamLibrary\steamapps\common\Ages of Conflict World War Simulator" -MonoRoot "C:\Program Files\Mono"
@@ -53,5 +57,6 @@ Test.ps1 在忽略的 work/ 下创建测试副本，不修改正式游戏。测�
 ## 许可与兼容性
 
 这是独立的非官方模组，与游戏开发商无隶属关系。游戏及相关标识归其权利人所有；本仓库未分发游戏本体。未授予第三方资源重新分发权。适用原游戏许可及平台规则。当前仓库用于私有版本管理，公开发布前需核对游戏许可及数据来源对应的使用条件。
+
 
 

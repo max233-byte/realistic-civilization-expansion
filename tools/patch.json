@@ -3824,9 +3824,9 @@
         "v": null
       },
       {
-        "op": "ldstr",
-        "k": "String",
-        "v": "综合国力"
+        "op": "call",
+        "k": "MethodReference",
+        "v": "System.String ModLoc::RankMenu()"
       },
       {
         "op": "callvirt",

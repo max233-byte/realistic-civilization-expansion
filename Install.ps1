@@ -49,7 +49,7 @@ $refs=@('mscorlib.dll','netstandard.dll','System.dll','System.Core.dll','Newtons
 & $mono $mcs -nostdlib -target:library "-out:$rules" "-r:$original" $refs (Get-ChildItem -LiteralPath "$PSScriptRoot\src" -Filter '*.cs' -File|ForEach-Object FullName)
 if($LASTEXITCODE -ne 0){throw 'MOD build failed; game unchanged.'}
 & "$PSScriptRoot\tools\Apply-Patch.ps1" -Original $original -Helper $rules -Output $patched -Cecil $CecilPath -Managed $managed
-$state=[ordered]@{version='13.0';original=$vanilla;patched=(Hash $patched);helper=(Hash $rules)}
+$state=[ordered]@{version='13.1';original=$vanilla;patched=(Hash $patched);helper=(Hash $rules)}
 $stage="$game.cb-stage";$helperStage="$helper.cb-stage"
 if((Test-Path -LiteralPath $stage) -or (Test-Path -LiteralPath $helperStage)){throw 'A stale installation stage exists.'}
 [IO.File]::Copy($patched,$stage,$false);[IO.File]::Copy($rules,$helperStage,$false)
@@ -67,4 +67,5 @@ try{
 }
 Remove-Item -LiteralPath $previous
 Write-Host 'ConflictBalance V13 installed. Backup and install manifest are in ConflictBalance.backup.'
+
 

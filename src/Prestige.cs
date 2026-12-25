@@ -8,7 +8,7 @@ using UnityEngine.UI;
 public static class Prestige
 {
     public const int Graph = 10;
-    private static readonly string[] Titles = { "弱小政权", "次要政权", "主要政权", "列强" };
+    private static readonly string[] Titles={ "弱小政权", "次要政权", "主要政权", "列强" };
     private static readonly double[] AverageFactor = { 0, 0.6, 2.5, 5 };
     private static readonly double[] HighestFactor = { 0, 0.15, 0.30, 0.50 };
     private static readonly ConditionalWeakTable<GameObject, RowView> Rows =
@@ -147,7 +147,7 @@ public static class Prestige
     public static double TierThreshold(int tier) { return tier>=0&&tier<Thresholds.Length?Thresholds[tier]:0; }
     private static string Points(double value)
     {
-        return value.ToString("N1");
+        return value.ToString("N1",ModLoc.Culture);
     }
 
     private sealed class RowView
@@ -223,22 +223,23 @@ public static class Prestige
         view.Name.color = new Color32(255, 247, 226, 255);
         view.Score.text = Points(entry.Score);
         view.Score.color = new Color32(255, 220, 140, 255);
-        view.Tier.text = Titles[entry.Tier];
+        view.Tier.text = ModLoc.T(Titles[entry.Tier]);
         view.Tier.color = entry.Tier == 3 ? new Color32(255, 213, 115, 255) : new Color32(235, 219, 200, 255);
         var tip = view.Tip;
-        tip.header = n.name + "  ·  " + Titles[entry.Tier];
-        tip.content = "世界排名  " + entry.Position + " / " + Entries.Count +
-                      "\n综合威望  " + Points(entry.Score) +
-                      "\n经济  " + Points(entry.Economy) + "    军力  " + Points(entry.Army) +
-                      "\n国土与城市  " + Points(entry.Territory) + "    属国  " + Points(entry.Subjects) +
-                      "\n列强门槛  " + Points(Thresholds[3]) +
-                      "\n主要政权  " + Points(Thresholds[2]) + "    次要政权  " + Points(Thresholds[1]);
+        tip.header = n.name + "  ·  " + ModLoc.T(Titles[entry.Tier]);
+        tip.content = ModLoc.T("世界排名  ") + entry.Position + " / " + Entries.Count +
+                      ModLoc.T("\n综合威望  ") + Points(entry.Score) +
+                      ModLoc.T("\n经济  ") + Points(entry.Economy) + ModLoc.T("    军力  ") + Points(entry.Army) +
+                      ModLoc.T("\n国土与城市  ") + Points(entry.Territory) + ModLoc.T("    属国  ") + Points(entry.Subjects) +
+                      ModLoc.T("\n列强门槛  ") + Points(Thresholds[3]) +
+                      ModLoc.T("\n主要政权  ") + Points(Thresholds[2]) + ModLoc.T("    次要政权  ") + Points(Thresholds[1]);
         if (n.liegeId > 0)
-            tip.content += "\n属国等级受宗主国限制";
+            tip.content += ModLoc.T("\n属国等级受宗主国限制");
         if (MilitaryState.For(n).belowDays > 0)
-            tip.content += "\n降级宽限期剩余 " + Math.Ceiling(180 - MilitaryState.For(n).belowDays) + " 天";
+            tip.content += ModLoc.T("\n降级宽限期剩余 ") + Math.Ceiling(180 - MilitaryState.For(n).belowDays) + ModLoc.T(" 天");
     }
 }
+
 
 
 
