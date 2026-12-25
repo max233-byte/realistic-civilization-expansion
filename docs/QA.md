@@ -9,3 +9,10 @@
 - Limitations: only the supported game build and selected actual scenario were exercised. Long multi-hour play, every premade/custom map, future game updates, platform combinations and every older save have not been exhaustively verified. Real-map population ratios are estimates; generic geography uses existing terrain and settlement distances, not a real-world raster.
 
 - Installer compatibility bug found: Windows PowerShell 5.1 cannot load the Mono-bundled Cecil 0.11.1 generic import method. Install/Test/Patch now require PowerShell 7 explicitly; no game modifications were made by the failed 5.1 attempt.
+
+## Standalone Windows setup
+- Detected the actual Steam library automatically. Recognized the earlier manually installed V13 without overwriting it.
+- Clean clone: install, repeat installation, 7/7 logic suites, uninstall with exact original-file hash. Unsupported original and foreign MOD helper both correctly refused without mutation.
+- EXE-generated native assembly compared with the tested V13: all 2,723 instruction streams, local types, branch targets and exception handler ranges match. Installer UI preview checked visually. No game binary embedded in setup. Mono.Cecil 0.11.6 net40 and own helper are embedded; third-party MIT license accessible in the UI. UAC fallback implemented, not exercised on a protected directory.
+- Setup SHA-256: FF350D8819146780D6E248140EF658FBAB5F4BEDE48B6CE909ABE10340736766
+
