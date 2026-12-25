@@ -4,9 +4,13 @@
 
 [**下载 MOD / Download V1.0**](https://github.com/max233-byte/realistic-civilization-expansion/releases/tag/v1.0) · [Windows 安装器 / Windows installer](https://github.com/max233-byte/realistic-civilization-expansion/releases/download/v1.0/Realistic-Civilization-Expansion-v1.0-Setup.exe)
 
-我一直觉得原版游戏里一个国家强不强，太容易被领土大小决定了。比如一大片荒地和一个人口密集、经济发达的地区，不应该是一个概念。所以我做了这个 MOD，希望国家之间的差距、战争和经济发展能更接近现实一点。也不想把它做成只适用于现代地图的 MOD。
+我一直觉得原版的国力和战争模拟比较简单，有时候一个小国和一个实力差距很明显的大国也能僵持很久，而且很多东西都没有具体的数值，很难看出一个国家到底为什么强、为什么弱。
 
-I always felt that the size of a country had too much influence on how powerful it was in the original game. A huge stretch of empty land shouldn't be worth the same as a densely populated, developed region. I made this mod to make the economy, national power and wars feel a little more believable, without limiting it to the modern world map.
+所以我做了这个 MOD。我想在保留原版本身玩法的基础上，把简单的模拟变得更丰富、更复杂，也更贴近现实一些。人口、经济、国力、军队、补给和战争消耗之间都应该有联系，而不只是多几个排行榜。现代、历史和自定义地图也尽量用同一套逻辑。
+
+I always felt that national power and warfare in the original game were a little too simple. Sometimes a small country can fight a much stronger one to a long stalemate, and there aren't many concrete numbers to explain why one country is stronger than another.
+
+That's why I made this mod. I want to keep the original gameplay but make its simulation deeper, more complex and a little more realistic. Population, the economy, national power, armies, supply and the cost of war should all affect each other, rather than just adding a few rankings. I also want the same general rules to work in modern, historical and custom maps.
 
 ![世界国力排名 / World power rankings](docs/screenshots/PowerRank-modern.png)
 
