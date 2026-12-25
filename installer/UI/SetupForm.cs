@@ -55,7 +55,7 @@ internal sealed class SetupForm : Form
     internal SetupForm(string selected, int initialLanguage = -1)
     {
         selectedLanguage = initialLanguage >= 0 && initialLanguage < 15 ? initialLanguage : SetupText.Detect();
-        Text = "Conflict Balance | Setup";
+        Text = "Realistic Civilization Expansion V1.0 | Setup";
         StartPosition = FormStartPosition.CenterScreen;
         ClientSize = new Size(760, 458);
         FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -65,7 +65,7 @@ internal sealed class SetupForm : Form
         ForeColor = text;
         Font = new Font("Microsoft YaHei UI", 10);
         AutoScaleMode = AutoScaleMode.Dpi;
-        L("CONFLICT BALANCE", 28, 25, 510, 42, new Font("Segoe UI", 25, FontStyle.Bold), gold);
+        L("REALISTIC CIVILIZATION EXPANSION", 28, 25, 510, 42, new Font("Segoe UI", 18, FontStyle.Bold), gold);
         subtitle = L(S(0), 30, 72, 690, 26, new Font("Microsoft YaHei UI", 12), text);
         var divider = new Panel
         {

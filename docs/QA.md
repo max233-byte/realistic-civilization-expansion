@@ -36,3 +36,7 @@
 - Shared population/productivity, fiscal support and territorial quality model across modern, historical and custom maps. Country tiers adapt to score distributions; subject contribution is capped. No country-specific prestige bonus.
 - Four isolated Unity scenario runs (2026, 1792, 908, custom): 8, 8, 6 and 12 great powers respectively. Ranking and GDP views captured; modern and 1792 advanced the simulation. Game combat AI is unchanged; rankings are approximate, not historical economic datasets.
 - Release installer upgraded a V13.1.1 clone, passed all 9 tests and restored the original native DLL byte-for-byte on uninstall. Packaged helper SHA-256 matches the four-map tested build.
+
+## Realistic Civilization Expansion V1.0
+- Public-facing English name and release number changed; internal 13.2 installation manifest and helper hash retained for upgrades and saves.
+- The release installer was rebuilt, English preview visually checked, all 15 language options passed, and 9/9 regression suites plus clone upgrade/uninstall passed. The packaged gameplay helper is byte-identical to the V13.2 four-scenario QA build.

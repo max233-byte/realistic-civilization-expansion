@@ -10,7 +10,7 @@ $ErrorActionPreference = 'Stop'
 
 # Use the same installer for command-line and graphical transactions.
 $root = (Resolve-Path -LiteralPath $GamePath).Path
-$setup = Join-Path $PSScriptRoot "work\setup-build\ConflictBalance-Setup-v$ModVersion.exe"
+$setup = Join-Path $PSScriptRoot "work\setup-build\Realistic-Civilization-Expansion-v$ReleaseVersion-Setup.exe"
 if ($Action -eq 'Install' -or !(Test-Path -LiteralPath $setup)) {
     & "$PSScriptRoot\Build-Setup.ps1" -GamePath $root -MonoRoot $MonoRoot -OriginalAssembly $OriginalAssembly
 }

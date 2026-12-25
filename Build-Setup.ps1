@@ -36,7 +36,7 @@ if ((Get-FileHash -LiteralPath $cecil).Hash -ne $CecilHash) {
 
 $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 $suffix = if ($Qa) { '-qa' } else { '' }
-$setup = Join-Path $work "ConflictBalance-Setup-v$ModVersion$suffix.exe"
+$setup = Join-Path $work "Realistic-Civilization-Expansion-v$ReleaseVersion-Setup$suffix.exe"
 $defines = if ($Qa) { @('/define:SETUP_QA') } else { @() }
 $installerSources = @(Get-ChildItem -LiteralPath "$PSScriptRoot\installer" -Filter '*.cs' -File -Recurse |
     Sort-Object FullName | ForEach-Object FullName)
