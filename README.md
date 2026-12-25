@@ -1,6 +1,6 @@
 # 写实文明扩展 V1.0 | Realistic Civilization Expansion V1.0
 
-> Ages of Conflict: World War Simulator
+> 《冲突时代》（Ages of Conflict: World War Simulator）的非官方 MOD / An unofficial mod for Ages of Conflict: World War Simulator.
 
 [**下载 MOD / Download V1.0**](https://github.com/max233-byte/realistic-civilization-expansion/releases/tag/v1.0) · [Windows 安装器 / Windows installer](https://github.com/max233-byte/realistic-civilization-expansion/releases/download/v1.0/Realistic-Civilization-Expansion-v1.0-Setup.exe)
 
