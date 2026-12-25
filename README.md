@@ -12,7 +12,9 @@ I always felt that national power and warfare in the original game were a little
 
 That's why I made this mod. I want to keep the original gameplay but make its simulation deeper, more complex and a little more realistic. Population, the economy, national power, armies, supply and the cost of war should all affect each other, rather than just adding a few rankings. I also want the same general rules to work in modern, historical and custom maps.
 
-![世界国力排名 / World power rankings](docs/screenshots/PowerRank-modern.png)
+| 简体中文 | English |
+| :---: | :---: |
+| [![World power rankings（中文）](docs/screenshots/PowerRank-modern.png)](docs/screenshots/PowerRank-modern.png) | [![World power rankings (English)](docs/screenshots/PowerRank-modern-en.png)](docs/screenshots/PowerRank-modern-en.png) |
 
 ## 都改了些什么？ / What's changed?
 
@@ -32,7 +34,15 @@ That's why I made this mod. I want to keep the original gameplay but make its si
 - Development is separate from population. A smaller developed country can have a high GDP per capita, even if it has fewer people.
 - Domestic tax revenue now depends on GDP, replacing the original overlapping land-based income. War damage lowers output and economies recover during peace. Development also takes the scenario's era into account.
 
-![GDP 总量和产业构成 / GDP and economic sectors](docs/screenshots/PowerGDP-modern.png)
+| 简体中文 | English |
+| :---: | :---: |
+| [![GDP and sectors（中文）](docs/screenshots/PowerGDP-modern.png)](docs/screenshots/PowerGDP-modern.png) | [![GDP and sectors (English)](docs/screenshots/PowerGDP-modern-en.png)](docs/screenshots/PowerGDP-modern-en.png) |
+
+**人均 GDP / GDP per capita**
+
+| 简体中文 | English |
+| :---: | :---: |
+| [![GDP per capita（中文）](docs/screenshots/GDPpc-zh.png)](docs/screenshots/GDPpc-zh.png) | [![GDP per capita (English)](docs/screenshots/GDPpc-en.png)](docs/screenshots/GDPpc-en.png) |
 
 ### 国家实力和列强 / National power & great powers
 
@@ -52,6 +62,22 @@ That's why I made this mod. I want to keep the original gameplay but make its si
 - Supply, isolation and exhaustion influence simulated wars; the AI considers relative strength and allies before declaring war. Stalemate, exhaustion and war goals can influence peace.
 - Added visual feedback for fighting on the map, controlled by the game's existing map animation setting.
 
+**战线交火 / Frontline combat**
+
+两国交战时，实际发生战斗的位置会有像素化火光、爆炸和烟尘，不只是边界上的小旗子。战斗效果会逐渐消散。
+
+When battles take place in the simulation, pixel-art flashes, explosions and smoke appear at the active front. The effects fade out over time.
+
+| 简体中文 | English |
+| :---: | :---: |
+| [![Frontline effects（中文）](docs/screenshots/Frontline-Blast-zh.png)](docs/screenshots/Frontline-Blast-zh.png) | [![Frontline effects (English)](docs/screenshots/Frontline-Blast-en.png)](docs/screenshots/Frontline-Blast-en.png) |
+
+**战线火焰与烟尘 / Fire and smoke**
+
+| 简体中文 | English |
+| :---: | :---: |
+| [![Fire and smoke（中文）](docs/screenshots/Frontline-Smoke-zh.png)](docs/screenshots/Frontline-Smoke-zh.png) | [![Fire and smoke (English)](docs/screenshots/Frontline-Smoke-en.png)](docs/screenshots/Frontline-Smoke-en.png) |
+
 ### 统计界面 / Statistics UI
 
 - 做了一个独立的世界排行榜，保留游戏本身的像素风格，可以切换综合国力、GDP 总量和人均 GDP。
@@ -62,29 +88,61 @@ That's why I made this mod. I want to keep the original gameplay but make its si
 - Filter by tier without changing global rank. Select a country to see its score breakdown, tier thresholds, economic profile, population, development and tax, or locate it on the map.
 - Expanded country information on the map, including population, the economy and mobilization. Mod text follows the game's language. The installer offers 15 language choices, and mod simulation state is saved with the game.
 
+### 鼠标悬停信息卡 / Hover country information
+
+鼠标移到地图上的国家领土就能看到更具体的数值，不用每次都打开排行榜。我把每轮总收入和GDP税收、净收支、地块人口、全国人口与自然增长、可用兵员及上限、已动员人数、年度 GDP、人均 GDP，还有战争状态和补给情况都放在了这个卡片里。按 **P** 可以开关它。
+
+Just hover over a country on the map to see its stats without opening the rankings every time. The card shows income and GDP tax per cycle, net balance, tile population, national population and natural growth, available manpower and its cap, mobilized manpower, annual GDP, GDP per capita, wartime status and supply information. Press **P** to toggle it.
+
+| 简体中文 | English |
+| :---: | :---: |
+| [![Country information on hover（中文）](docs/screenshots/Hover-zh.png)](docs/screenshots/Hover-zh.png) | [![Country information on hover (English)](docs/screenshots/Hover-en.png)](docs/screenshots/Hover-en.png) |
+
 ## 实机效果 / In-game screenshots
 
 这些都是实际运行游戏时截的图。排名是游戏内模拟的结果，不是现实 GDP 或历史国力排行榜。
 
 These are screenshots taken in the game. The rankings are simulated, not a real-world GDP or historical power ranking.
 
+所有效果图都有中文和英文版本，分别在不同语言下启动游戏截取，所以部分场景和数值会有差异。点击图片可以查看原图。
+
+All screenshots have Chinese and English versions, captured from separate game sessions. Some scenario details and values may differ. Click an image to view it at full size.
+
 **1792 年 / 1792**
 
-![1792 世界排名 / 1792 world rankings](docs/screenshots/PowerRank-1792.png)
+| 简体中文 | English |
+| :---: | :---: |
+| [![1792 world rankings（中文）](docs/screenshots/PowerRank-1792.png)](docs/screenshots/PowerRank-1792.png) | [![1792 world rankings (English)](docs/screenshots/PowerRank-1792-en.png)](docs/screenshots/PowerRank-1792-en.png) |
 
-[1792 GDP](docs/screenshots/PowerGDP-1792.png)
+**1792 GDP**
+
+| 简体中文 | English |
+| :---: | :---: |
+| [![1792 GDP（中文）](docs/screenshots/PowerGDP-1792.png)](docs/screenshots/PowerGDP-1792.png) | [![1792 GDP (English)](docs/screenshots/PowerGDP-1792-en.png)](docs/screenshots/PowerGDP-1792-en.png) |
 
 **908 年 / 908**
 
-![908 世界排名 / 908 world rankings](docs/screenshots/PowerRank-908.png)
+| 简体中文 | English |
+| :---: | :---: |
+| [![908 world rankings（中文）](docs/screenshots/PowerRank-908.png)](docs/screenshots/PowerRank-908.png) | [![908 world rankings (English)](docs/screenshots/PowerRank-908-en.png)](docs/screenshots/PowerRank-908-en.png) |
 
-[908 GDP](docs/screenshots/PowerGDP-908.png)
+**908 GDP**
+
+| 简体中文 | English |
+| :---: | :---: |
+| [![908 GDP（中文）](docs/screenshots/PowerGDP-908.png)](docs/screenshots/PowerGDP-908.png) | [![908 GDP (English)](docs/screenshots/PowerGDP-908-en.png)](docs/screenshots/PowerGDP-908-en.png) |
 
 **通用地理模式 / Generic geography**
 
-![通用模型世界排名 / Generic model rankings](docs/screenshots/PowerRank-generic.png)
+| 简体中文 | English |
+| :---: | :---: |
+| [![Generic world power rankings（中文）](docs/screenshots/PowerRank-generic.png)](docs/screenshots/PowerRank-generic.png) | [![Generic world power rankings (English)](docs/screenshots/PowerRank-generic-en.png)](docs/screenshots/PowerRank-generic-en.png) |
 
-[通用模式 GDP / Generic GDP](docs/screenshots/PowerGDP-generic.png)
+**通用模式 GDP / Generic GDP**
+
+| 简体中文 | English |
+| :---: | :---: |
+| [![Generic GDP（中文）](docs/screenshots/PowerGDP-generic.png)](docs/screenshots/PowerGDP-generic.png) | [![Generic GDP (English)](docs/screenshots/PowerGDP-generic-en.png)](docs/screenshots/PowerGDP-generic-en.png) |
 
 ## 怎么安装 / Installation
 
@@ -93,7 +151,9 @@ These are screenshots taken in the game. The rankings are simulated, not a real-
 3. 双击运行，选择语言，安装器一般会自动找到 Steam 中的游戏目录，然后点击安装 / Run it, choose your language and click Install. It should detect the Steam folder automatically.
 4. 已装过旧版也可以直接升级。想恢复原版就用同一个安装器卸载 / Existing supported installs can be updated. Use the same installer to uninstall and restore the original game.
 
-![英文安装器 / English installer](docs/screenshots/Installer-English.png)
+| 简体中文 | English |
+| :---: | :---: |
+| [![Installer（中文）](docs/screenshots/Installer-Chinese.png)](docs/screenshots/Installer-Chinese.png) | [![Installer (English)](docs/screenshots/Installer-English.png)](docs/screenshots/Installer-English.png) |
 
 目前测试的是 Windows Steam 版本。游戏更新后不一定还能兼容，所以安装器会先检查游戏版本。不会覆盖不认识的游戏文件。
 
