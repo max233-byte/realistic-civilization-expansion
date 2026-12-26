@@ -12,7 +12,7 @@ using Microsoft.Win32;
 
 internal static partial class InstallCore
 {
-    internal const string Vanilla = "08E83D5D569401144AF960B36B48ADB5D95E1A47F4A19B4BA27EC1B1C9F160F1";
+    internal const string Vanilla = "F9FA22C9B3576D23EF4AA06FADF0D51C018A76DED588A72C3A6CC8DAB7E46A14";
     internal static string Hash(string path)
     {
         using (var h = SHA256.Create())
@@ -76,12 +76,21 @@ internal static partial class InstallCore
     }
 
     static JavaScriptSerializer Json = new JavaScriptSerializer();
+    static bool IsPreviousInstallation(Paths p, Manifest state)
+    {
+        const string previousGame = "08E83D5D569401144AF960B36B48ADB5D95E1A47F4A19B4BA27EC1B1C9F160F1";
+        const string previousHelper = "48D21EEACBEAA4970CA08F9112286E5FE2409FEA5DFC001490ADBFD0FDC12EBD";
+        return state != null && state.original == previousGame && state.helper == previousHelper &&
+            state.patched == "2D2D3A60DDA5F51AF30D88CBE8E20983BCA61C7608C26A5E2719C69C70AA00E0" &&
+            IsHash(p.Original, previousGame) && IsHash(p.Game, Vanilla) && IsHash(p.Helper, previousHelper);
+    }
+
     static Manifest Read(Paths p)
     {
         if (!File.Exists(p.State))
             return null;
         var m = Json.Deserialize<Manifest>(File.ReadAllText(p.State));
-        if (m == null || m.original != Vanilla || m.patched == null || m.helper == null)
+        if (m == null || (m.original != Vanilla && !IsPreviousInstallation(p, m)) || m.patched == null || m.helper == null)
             throw new InvalidDataException("Unrecognized installation manifest.");
         return m;
     }
@@ -110,6 +119,7 @@ internal static partial class InstallCore
         {
             var p = new Paths(root);
             var s = Read(p);
+            if (IsPreviousInstallation(p, s)) return "recoverable";
             if (IsHash(p.Game, Vanilla) && !File.Exists(p.Helper))
                 return "ready";
             if (s != null && IsHash(p.Original, Vanilla) && IsHash(p.Game, s.patched) && IsHash(p.Helper, s.helper))
@@ -132,6 +142,30 @@ internal static partial class InstallCore
         var p = new Paths(root);
         progress("Checking original game files...");
         var last = Read(p);
+        if (IsPreviousInstallation(p, last))
+        {
+            string previous = p.Backup + ".previous-" + Guid.NewGuid().ToString("N");
+            Directory.Move(p.Backup, previous);
+            string helperArchive = Path.Combine(previous, "ConflictBalance.dll");
+            try
+            {
+                File.Move(p.Helper, helperArchive);
+                Install(root, progress);
+            }
+            catch
+            {
+                if (IsHash(p.Game, Vanilla) && !File.Exists(p.Helper))
+                {
+                    if (Directory.Exists(p.Backup))
+                        Directory.Move(p.Backup, p.Backup + ".failed-" + Guid.NewGuid().ToString("N"));
+                    if (File.Exists(helperArchive))
+                        File.Move(helperArchive, p.Helper);
+                    Directory.Move(previous, p.Backup);
+                }
+                throw;
+            }
+            return;
+        }
         bool upgrade = last != null && IsHash(p.Game, last.patched) && IsHash(p.Helper, last.helper) && IsHash(p.Original, Vanilla);
         if (upgrade && String.Equals(last.helper, PayloadHash(), StringComparison.OrdinalIgnoreCase))
         {
@@ -164,7 +198,7 @@ internal static partial class InstallCore
             PatchEngine.Apply(p.Original, rules, patched, p.Managed, Resource("patch.json"));
             var state = new Manifest
             {
-                version = "13.2",
+                version = "13.3",
                 original = Vanilla,
                 patched = Hash(patched),
                 helper = Hash(rules)

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Runtime.CompilerServices;
 
 public static class Population
@@ -144,8 +144,9 @@ public static class Population
 
     public static void Draw(Inputs inputs, MapUtils.ClickTarget target)
     {
+        if (WorldRankPanel.IsOpen())
+            return;
         FrontEffects.Draw();
-        if (!WorldRankPanel.IsOpen())
-            NationCard.Draw(inputs, target);
+        NationCard.Draw(inputs, target);
     }
 }

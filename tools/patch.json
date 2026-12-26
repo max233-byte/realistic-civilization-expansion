@@ -1630,79 +1630,233 @@
     "method": "System.Void LandTile::AttemptToTakeTile(Nation)",
     "code": [
       {
-        "copy": 0,
-        "count": 2
+        "copy": 0
+      },
+      {
+        "copy": 1
       },
       {
         "copy": 2,
         "target": 7
       },
       {
-        "copy": 3,
-        "count": 3
+        "copy": 3
+      },
+      {
+        "copy": 4
+      },
+      {
+        "copy": 5
       },
       {
         "copy": 6,
         "target": 8
       },
       {
-        "copy": 7,
-        "count": 3
+        "copy": 7
+      },
+      {
+        "copy": 8
+      },
+      {
+        "copy": 9
       },
       {
         "copy": 10,
         "target": 41
       },
       {
-        "copy": 11,
-        "count": 3
+        "copy": 11
+      },
+      {
+        "copy": 12
+      },
+      {
+        "copy": 13
       },
       {
         "copy": 14,
         "target": 16
       },
       {
-        "copy": 15,
-        "count": 3
+        "copy": 15
+      },
+      {
+        "copy": 16
+      },
+      {
+        "copy": 17
       },
       {
         "copy": 18,
         "target": 30
       },
       {
-        "copy": 19,
-        "count": 3
+        "copy": 19
+      },
+      {
+        "copy": 20
+      },
+      {
+        "copy": 21
       },
       {
         "copy": 22,
         "target": 30
       },
       {
-        "copy": 23,
-        "count": 23
+        "copy": 23
+      },
+      {
+        "copy": 24
+      },
+      {
+        "copy": 25
+      },
+      {
+        "copy": 26
+      },
+      {
+        "copy": 27
+      },
+      {
+        "copy": 28
+      },
+      {
+        "copy": 29
+      },
+      {
+        "copy": 30
+      },
+      {
+        "copy": 31
+      },
+      {
+        "copy": 32
+      },
+      {
+        "copy": 33
+      },
+      {
+        "copy": 34
+      },
+      {
+        "copy": 35
+      },
+      {
+        "copy": 36
+      },
+      {
+        "copy": 37
+      },
+      {
+        "copy": 38
+      },
+      {
+        "copy": 39
+      },
+      {
+        "copy": 40
+      },
+      {
+        "copy": 41
+      },
+      {
+        "copy": 42
+      },
+      {
+        "copy": 43
+      },
+      {
+        "copy": 44
+      },
+      {
+        "copy": 45
       },
       {
         "copy": 46,
         "target": 52
       },
       {
-        "copy": 47,
-        "count": 10
+        "copy": 47
+      },
+      {
+        "copy": 48
+      },
+      {
+        "copy": 49
+      },
+      {
+        "copy": 50
+      },
+      {
+        "copy": 51
+      },
+      {
+        "copy": 52
+      },
+      {
+        "copy": 53
+      },
+      {
+        "copy": 54
+      },
+      {
+        "copy": 55
+      },
+      {
+        "copy": 56
       },
       {
         "copy": 57,
         "target": 63
       },
       {
-        "copy": 58,
-        "count": 9
+        "copy": 58
       },
       {
-        "copy": 67,
-        "target": 69
+        "copy": 59
+      },
+      {
+        "copy": 60
+      },
+      {
+        "copy": 61
+      },
+      {
+        "copy": 62
+      },
+      {
+        "copy": 63
+      },
+      {
+        "copy": 64
+      },
+      {
+        "copy": 65
+      },
+      {
+        "copy": 66,
+        "target": 72
+      },
+      {
+        "copy": 67
       },
       {
         "copy": 68
+      },
+      {
+        "copy": 69
+      },
+      {
+        "copy": 70
+      },
+      {
+        "copy": 71,
+        "target": 73
+      },
+      {
+        "copy": 72
       },
       {
         "op": "ldarg.1",
@@ -1752,19 +1906,29 @@
       {
         "op": "brfalse",
         "k": "Instruction",
-        "v": 68
+        "v": 72
       },
       {
-        "copy": 69,
-        "count": 3
+        "copy": 73
       },
       {
-        "copy": 72,
-        "target": 90
+        "copy": 74
       },
       {
-        "copy": 73,
-        "count": 3
+        "copy": 75
+      },
+      {
+        "copy": 76,
+        "target": 94
+      },
+      {
+        "copy": 77
+      },
+      {
+        "copy": 78
+      },
+      {
+        "copy": 79
       },
       {
         "op": "ldloc",
@@ -1772,14 +1936,31 @@
         "v": 0
       },
       {
-        "copy": 77,
-        "count": 7
+        "copy": 81
+      },
+      {
+        "copy": 82
+      },
+      {
+        "copy": 83
+      },
+      {
+        "copy": 84
+      },
+      {
+        "copy": 85
+      },
+      {
+        "copy": 86
+      },
+      {
+        "copy": 87
       }
     ],
     "eh": [],
     "init": true,
     "max": 9,
-    "oldCount": 84,
+    "oldCount": 88,
     "vars": [
       "System.Int32"
     ]
@@ -2589,62 +2770,194 @@
         "v": null
       },
       {
-        "copy": 0,
-        "count": 2
+        "copy": 0
+      },
+      {
+        "copy": 1
       },
       {
         "copy": 2,
-        "target": 11
+        "target": 7
       },
       {
-        "copy": 3,
-        "count": 8
+        "copy": 3
       },
       {
-        "copy": 11,
-        "target": 41
+        "copy": 4
       },
       {
-        "copy": 12,
-        "count": 8
+        "copy": 5
       },
       {
-        "copy": 20,
-        "target": 35
+        "copy": 6,
+        "target": 15
       },
       {
-        "copy": 21,
-        "count": 19
+        "copy": 7
       },
       {
-        "copy": 40,
-        "target": 57
+        "copy": 8
       },
       {
-        "copy": 41,
-        "count": 3
+        "copy": 9
+      },
+      {
+        "copy": 10
+      },
+      {
+        "copy": 11
+      },
+      {
+        "copy": 12
+      },
+      {
+        "copy": 13
+      },
+      {
+        "copy": 14
+      },
+      {
+        "copy": 15,
+        "target": 45
+      },
+      {
+        "copy": 16
+      },
+      {
+        "copy": 17
+      },
+      {
+        "copy": 18
+      },
+      {
+        "copy": 19
+      },
+      {
+        "copy": 20
+      },
+      {
+        "copy": 21
+      },
+      {
+        "copy": 22
+      },
+      {
+        "copy": 23
+      },
+      {
+        "copy": 24,
+        "target": 39
+      },
+      {
+        "copy": 25
+      },
+      {
+        "copy": 26
+      },
+      {
+        "copy": 27
+      },
+      {
+        "copy": 28
+      },
+      {
+        "copy": 29
+      },
+      {
+        "copy": 30
+      },
+      {
+        "copy": 31
+      },
+      {
+        "copy": 32
+      },
+      {
+        "copy": 33
+      },
+      {
+        "copy": 34
+      },
+      {
+        "copy": 35
+      },
+      {
+        "copy": 36
+      },
+      {
+        "copy": 37
+      },
+      {
+        "copy": 38
+      },
+      {
+        "copy": 39
+      },
+      {
+        "copy": 40
+      },
+      {
+        "copy": 41
+      },
+      {
+        "copy": 42
+      },
+      {
+        "copy": 43
       },
       {
         "copy": 44,
-        "target": 57
+        "target": 61
       },
       {
-        "copy": 45,
-        "count": 5
+        "copy": 45
       },
       {
-        "copy": 50,
-        "target": 56
+        "copy": 46
       },
       {
-        "copy": 51,
-        "count": 4
+        "copy": 47
+      },
+      {
+        "copy": 48,
+        "target": 61
+      },
+      {
+        "copy": 49
+      },
+      {
+        "copy": 50
+      },
+      {
+        "copy": 51
+      },
+      {
+        "copy": 52
+      },
+      {
+        "copy": 53
+      },
+      {
+        "copy": 54,
+        "target": 60
+      },
+      {
+        "copy": 55
+      },
+      {
+        "copy": 56
+      },
+      {
+        "copy": 57
+      },
+      {
+        "copy": 58
       }
     ],
     "eh": [],
     "init": true,
     "max": 3,
-    "oldCount": 55
+    "oldCount": 59
   },
   {
     "method": "System.Void StatsManager::<SetupDropdown>b__13_0(System.Int32)",
@@ -3722,94 +4035,234 @@
         "v": null
       },
       {
-        "copy": 0,
-        "count": 2
+        "copy": 0
+      },
+      {
+        "copy": 1
       },
       {
         "copy": 2,
         "target": 9
       },
       {
-        "copy": 3,
-        "count": 5
+        "copy": 3
+      },
+      {
+        "copy": 4
+      },
+      {
+        "copy": 5
+      },
+      {
+        "copy": 6
+      },
+      {
+        "copy": 7
       },
       {
         "copy": 8,
         "target": 15
       },
       {
-        "copy": 9,
-        "count": 5
+        "copy": 9
+      },
+      {
+        "copy": 10
+      },
+      {
+        "copy": 11
+      },
+      {
+        "copy": 12
+      },
+      {
+        "copy": 13
       },
       {
         "copy": 14,
         "target": 21
       },
       {
-        "copy": 15,
-        "count": 5
+        "copy": 15
+      },
+      {
+        "copy": 16
+      },
+      {
+        "copy": 17
+      },
+      {
+        "copy": 18
+      },
+      {
+        "copy": 19
       },
       {
         "copy": 20,
         "target": 27
       },
       {
-        "copy": 21,
-        "count": 5
+        "copy": 21
+      },
+      {
+        "copy": 22
+      },
+      {
+        "copy": 23
+      },
+      {
+        "copy": 24
+      },
+      {
+        "copy": 25
       },
       {
         "copy": 26,
         "target": 33
       },
       {
-        "copy": 27,
-        "count": 5
+        "copy": 27
+      },
+      {
+        "copy": 28
+      },
+      {
+        "copy": 29
+      },
+      {
+        "copy": 30
+      },
+      {
+        "copy": 31
       },
       {
         "copy": 32,
         "target": 39
       },
       {
-        "copy": 33,
-        "count": 6
+        "copy": 33
       },
       {
-        "copy": 39,
-        "target": 46
+        "copy": 34
       },
       {
-        "copy": 40,
-        "count": 5
+        "copy": 35
+      },
+      {
+        "copy": 36
+      },
+      {
+        "copy": 37
+      },
+      {
+        "copy": 38,
+        "target": 45
+      },
+      {
+        "copy": 39
+      },
+      {
+        "copy": 40
+      },
+      {
+        "copy": 41
+      },
+      {
+        "copy": 42
+      },
+      {
+        "copy": 43
+      },
+      {
+        "copy": 44
       },
       {
         "copy": 45,
-        "target": 53
+        "target": 52
       },
       {
-        "copy": 46,
-        "count": 6
+        "copy": 46
       },
       {
-        "copy": 52,
+        "copy": 47
+      },
+      {
+        "copy": 48
+      },
+      {
+        "copy": 49
+      },
+      {
+        "copy": 50
+      },
+      {
+        "copy": 51,
         "target": 59
       },
       {
-        "copy": 53,
-        "count": 5
+        "copy": 52
+      },
+      {
+        "copy": 53
+      },
+      {
+        "copy": 54
+      },
+      {
+        "copy": 55
+      },
+      {
+        "copy": 56
+      },
+      {
+        "copy": 57
       },
       {
         "copy": 58,
         "target": 65
       },
       {
-        "copy": 59,
-        "count": 6
+        "copy": 59
+      },
+      {
+        "copy": 60
+      },
+      {
+        "copy": 61
+      },
+      {
+        "copy": 62
+      },
+      {
+        "copy": 63
+      },
+      {
+        "copy": 64,
+        "target": 71
+      },
+      {
+        "copy": 65
+      },
+      {
+        "copy": 66
+      },
+      {
+        "copy": 67
+      },
+      {
+        "copy": 68
+      },
+      {
+        "copy": 69
+      },
+      {
+        "copy": 70
       }
     ],
     "eh": [],
     "init": true,
     "max": 2,
-    "oldCount": 65
+    "oldCount": 71
   },
   {
     "method": "System.Void StatsManager::SetupDropdown()",
@@ -4176,62 +4629,128 @@
         "v": null
       },
       {
-        "copy": 0,
-        "count": 7
+        "copy": 0
+      },
+      {
+        "copy": 1
+      },
+      {
+        "copy": 2
+      },
+      {
+        "copy": 3
+      },
+      {
+        "copy": 4
+      },
+      {
+        "copy": 5
+      },
+      {
+        "copy": 6
       },
       {
         "copy": 7,
-        "target": 36
+        "target": 39
       },
       {
-        "copy": 8,
-        "count": 7
+        "copy": 8
+      },
+      {
+        "copy": 9
+      },
+      {
+        "copy": 10
+      },
+      {
+        "copy": 11
+      },
+      {
+        "copy": 12
+      },
+      {
+        "copy": 13
+      },
+      {
+        "copy": 14
       },
       {
         "copy": 15,
-        "target": 36
+        "target": 39
       },
       {
-        "copy": 16,
-        "count": 2
+        "copy": 16
+      },
+      {
+        "copy": 17
       },
       {
         "copy": 18,
-        "target": 36
+        "target": 39
       },
       {
-        "copy": 19,
-        "count": 3
+        "copy": 19
+      },
+      {
+        "copy": 20
+      },
+      {
+        "copy": 21
       },
       {
         "copy": 22,
-        "target": 36
+        "target": 39
       },
       {
-        "copy": 23,
-        "count": 2
+        "copy": 23
+      },
+      {
+        "copy": 24
       },
       {
         "copy": 25,
-        "target": 36
+        "target": 39
       },
       {
-        "copy": 26,
-        "count": 2
+        "copy": 26
+      },
+      {
+        "copy": 27
       },
       {
         "copy": 28,
-        "target": 36
+        "target": 39
       },
       {
-        "copy": 29,
-        "count": 5
+        "copy": 29
+      },
+      {
+        "copy": 30
+      },
+      {
+        "copy": 31,
+        "target": 39
+      },
+      {
+        "copy": 32
+      },
+      {
+        "copy": 33
+      },
+      {
+        "copy": 34
+      },
+      {
+        "copy": 35
+      },
+      {
+        "copy": 36
       }
     ],
     "eh": [],
     "init": true,
     "max": 2,
-    "oldCount": 34
+    "oldCount": 37
   },
   {
     "method": "System.Void LandTile::OnNationAttack()",
@@ -4307,32 +4826,121 @@
     "method": "System.Boolean FileDataHandler::Save(DataCollection,System.Boolean)",
     "code": [
       {
-        "copy": 0,
-        "count": 3
+        "copy": 0
+      },
+      {
+        "copy": 1
+      },
+      {
+        "copy": 2
       },
       {
         "copy": 3,
         "target": 9
       },
       {
-        "copy": 4,
-        "count": 6
+        "copy": 4
+      },
+      {
+        "copy": 5
+      },
+      {
+        "copy": 6
+      },
+      {
+        "copy": 7
+      },
+      {
+        "copy": 8
+      },
+      {
+        "copy": 9
       },
       {
         "copy": 10,
         "target": 22
       },
       {
-        "copy": 11,
-        "count": 10
+        "copy": 11
+      },
+      {
+        "copy": 12
+      },
+      {
+        "copy": 13
+      },
+      {
+        "copy": 14
+      },
+      {
+        "copy": 15
+      },
+      {
+        "copy": 16
+      },
+      {
+        "copy": 17
+      },
+      {
+        "copy": 18
+      },
+      {
+        "copy": 19
+      },
+      {
+        "copy": 20
       },
       {
         "copy": 21,
         "target": 29
       },
       {
-        "copy": 22,
-        "count": 16
+        "copy": 22
+      },
+      {
+        "copy": 23
+      },
+      {
+        "copy": 24
+      },
+      {
+        "copy": 25
+      },
+      {
+        "copy": 26
+      },
+      {
+        "copy": 27
+      },
+      {
+        "copy": 28
+      },
+      {
+        "copy": 29
+      },
+      {
+        "copy": 30
+      },
+      {
+        "copy": 31
+      },
+      {
+        "copy": 32
+      },
+      {
+        "copy": 33
+      },
+      {
+        "copy": 34
+      },
+      {
+        "copy": 35
+      },
+      {
+        "copy": 36
+      },
+      {
+        "copy": 37
       },
       {
         "op": "ldarg.1",
@@ -4350,8 +4958,37 @@
         "v": "System.String MilitaryState::Write(System.String,GameData)"
       },
       {
-        "copy": 38,
-        "count": 11
+        "copy": 38
+      },
+      {
+        "copy": 39
+      },
+      {
+        "copy": 40
+      },
+      {
+        "copy": 41
+      },
+      {
+        "copy": 42
+      },
+      {
+        "copy": 43
+      },
+      {
+        "copy": 44
+      },
+      {
+        "copy": 45
+      },
+      {
+        "copy": 46
+      },
+      {
+        "copy": 47
+      },
+      {
+        "copy": 48
       },
       {
         "copy": 49,
@@ -4365,8 +5002,13 @@
         "target": 57
       },
       {
-        "copy": 52,
-        "count": 3
+        "copy": 52
+      },
+      {
+        "copy": 53
+      },
+      {
+        "copy": 54
       },
       {
         "copy": 55,
@@ -4380,94 +5022,336 @@
         "target": 63
       },
       {
-        "copy": 58,
-        "count": 7
+        "copy": 58
+      },
+      {
+        "copy": 59
+      },
+      {
+        "copy": 60
+      },
+      {
+        "copy": 61
+      },
+      {
+        "copy": 62
+      },
+      {
+        "copy": 63
+      },
+      {
+        "copy": 64
       },
       {
         "copy": 65,
-        "target": 143
+        "target": 151
       },
       {
-        "copy": 66,
-        "count": 11
+        "copy": 66
+      },
+      {
+        "copy": 67
+      },
+      {
+        "copy": 68
+      },
+      {
+        "copy": 69
+      },
+      {
+        "copy": 70
+      },
+      {
+        "copy": 71
+      },
+      {
+        "copy": 72
+      },
+      {
+        "copy": 73
+      },
+      {
+        "copy": 74
+      },
+      {
+        "copy": 75
+      },
+      {
+        "copy": 76
       },
       {
         "copy": 77,
-        "target": 143
+        "target": 151
       },
       {
-        "copy": 78,
-        "count": 4
+        "copy": 78
       },
       {
-        "copy": 82,
-        "target": 113
+        "copy": 79
       },
       {
-        "copy": 83,
-        "count": 18
+        "copy": 80
       },
       {
-        "copy": 101,
-        "target": 109
+        "copy": 81
       },
       {
-        "copy": 102,
-        "count": 12
+        "copy": 82
       },
       {
-        "copy": 114,
-        "target": 86
+        "copy": 83
       },
       {
-        "copy": 115,
-        "count": 13
+        "copy": 84
       },
       {
-        "copy": 128,
-        "target": 137
+        "copy": 85
+      },
+      {
+        "copy": 86
+      },
+      {
+        "copy": 87
+      },
+      {
+        "copy": 88
+      },
+      {
+        "copy": 89
+      },
+      {
+        "copy": 90,
+        "target": 121
+      },
+      {
+        "copy": 91
+      },
+      {
+        "copy": 92
+      },
+      {
+        "copy": 93
+      },
+      {
+        "copy": 94
+      },
+      {
+        "copy": 95
+      },
+      {
+        "copy": 96
+      },
+      {
+        "copy": 97
+      },
+      {
+        "copy": 98
+      },
+      {
+        "copy": 99
+      },
+      {
+        "copy": 100
+      },
+      {
+        "copy": 101
+      },
+      {
+        "copy": 102
+      },
+      {
+        "copy": 103
+      },
+      {
+        "copy": 104
+      },
+      {
+        "copy": 105
+      },
+      {
+        "copy": 106
+      },
+      {
+        "copy": 107
+      },
+      {
+        "copy": 108
+      },
+      {
+        "copy": 109,
+        "target": 117
+      },
+      {
+        "copy": 110
+      },
+      {
+        "copy": 111
+      },
+      {
+        "copy": 112
+      },
+      {
+        "copy": 113
+      },
+      {
+        "copy": 114
+      },
+      {
+        "copy": 115
+      },
+      {
+        "copy": 116
+      },
+      {
+        "copy": 117
+      },
+      {
+        "copy": 118
+      },
+      {
+        "copy": 119
+      },
+      {
+        "copy": 120
+      },
+      {
+        "copy": 121
+      },
+      {
+        "copy": 122,
+        "target": 94
+      },
+      {
+        "copy": 123
+      },
+      {
+        "copy": 124
+      },
+      {
+        "copy": 125
+      },
+      {
+        "copy": 126
+      },
+      {
+        "copy": 127
+      },
+      {
+        "copy": 128
       },
       {
         "copy": 129
       },
       {
-        "copy": 130,
-        "target": 136
+        "copy": 130
       },
       {
-        "copy": 131,
-        "count": 3
+        "copy": 131
       },
       {
-        "copy": 134,
-        "target": 143
+        "copy": 132
+      },
+      {
+        "copy": 133
+      },
+      {
+        "copy": 134
       },
       {
         "copy": 135
       },
       {
         "copy": 136,
-        "target": 142
+        "target": 145
       },
       {
-        "copy": 137,
-        "count": 9
+        "copy": 137
       },
       {
-        "copy": 146,
-        "target": 158
+        "copy": 138,
+        "target": 144
       },
       {
-        "copy": 147,
-        "count": 7
+        "copy": 139
+      },
+      {
+        "copy": 140
+      },
+      {
+        "copy": 141
+      },
+      {
+        "copy": 142,
+        "target": 151
+      },
+      {
+        "copy": 143
+      },
+      {
+        "copy": 144,
+        "target": 150
+      },
+      {
+        "copy": 145
+      },
+      {
+        "copy": 146
+      },
+      {
+        "copy": 147
+      },
+      {
+        "copy": 148
+      },
+      {
+        "copy": 149
+      },
+      {
+        "copy": 150
+      },
+      {
+        "copy": 151
+      },
+      {
+        "copy": 152
+      },
+      {
+        "copy": 153
       },
       {
         "copy": 154,
-        "target": 158
+        "target": 166
       },
       {
-        "copy": 155,
-        "count": 2
+        "copy": 155
+      },
+      {
+        "copy": 156
+      },
+      {
+        "copy": 157
+      },
+      {
+        "copy": 158
+      },
+      {
+        "copy": 159
+      },
+      {
+        "copy": 160
+      },
+      {
+        "copy": 161
+      },
+      {
+        "copy": 162,
+        "target": 166
+      },
+      {
+        "copy": 163
+      },
+      {
+        "copy": 164
       }
     ],
     "eh": [
@@ -4492,34 +5376,34 @@
       {
         "type": "Finally",
         "catch": null,
-        "TryStart": 128,
-        "TryEnd": 132,
-        "HandlerStart": 132,
-        "HandlerEnd": 137,
+        "TryStart": 136,
+        "TryEnd": 140,
+        "HandlerStart": 140,
+        "HandlerEnd": 145,
         "FilterStart": -1
       },
       {
         "type": "Finally",
         "catch": null,
-        "TryStart": 125,
-        "TryEnd": 138,
-        "HandlerStart": 138,
-        "HandlerEnd": 143,
+        "TryStart": 133,
+        "TryEnd": 146,
+        "HandlerStart": 146,
+        "HandlerEnd": 151,
         "FilterStart": -1
       },
       {
         "type": "Catch",
         "catch": "System.Exception",
         "TryStart": 30,
-        "TryEnd": 150,
-        "HandlerStart": 150,
-        "HandlerEnd": 158,
+        "TryEnd": 158,
+        "HandlerStart": 158,
+        "HandlerEnd": 166,
         "FilterStart": -1
       }
     ],
     "init": true,
     "max": 5,
-    "oldCount": 157
+    "oldCount": 165
   },
   {
     "method": "System.Void StatsManager::SetNationRowData(Nation,UnityEngine.GameObject)",

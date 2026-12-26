@@ -160,7 +160,16 @@ public static class Geography
         if (cells == null)
             return;
         baseline = new int[count];
-        GeoData.Scenario modern = usePremade && data != null && data.startingYear == 2026 && data.currentGameTime <= .01f && data.nations != null ? GeoData.Find(grid.width, grid.height, data.nations.Count) : null;
+        bool expandedWorld = grid.width == 3800 && grid.height == 1492 && data != null &&
+            data.nations != null && data.nations.Count == 247 &&
+            data.nations.Exists(n => n.id == 1 && n.originalPos.x == 1086 && n.originalPos.y == 1010) &&
+            data.nations.Exists(n => n.id == 193 && n.originalPos.x == 3134 && n.originalPos.y == 1022);
+        bool freshModern = data != null && data.nations != null && data.currentGameTime <= .01f &&
+            (data.startingYear == 2026 || data.startingYear == 2027);
+        GeoData.Scenario modern = null;
+        if (freshModern && (usePremade || expandedWorld))
+            modern = expandedWorld ? GeoData.Find(950, 373, data.nations.Count) :
+                GeoData.Find(grid.width, grid.height, data.nations.Count);
         bool regional = modern != null && modern.Region;
         if (modern != null)
             Source = modern.Name.StartsWith("US") ? "美国真实人口比例 2025" : regional ? "UN人口比例・区域估计" : "UN 2026人口比例";
@@ -209,6 +218,11 @@ public static class Geography
         }
 
         double realScale = mappedReal > 0 ? mappedOld / mappedReal : 1, genericScale = allWeight > 0 ? allOld / allWeight : 1;
+        if (expandedWorld)
+        {
+            realScale /= 16;
+            genericScale /= 16;
+        }
         foreach (var pair in groups)
         {
             var group = pair.Value;
