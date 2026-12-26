@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Reflection;
 using TMPro;
@@ -84,13 +84,7 @@ public sealed partial class WorldRankPanel : MonoBehaviour
             var dropdown = (TMP_Dropdown)typeof(StatsManager).GetField("dropdown", flags).GetValue(manager);
             int old = Convert.ToInt32(typeof(StatsManager).GetField("activeGraph", flags).GetValue(manager));
             dropdown.SetValueWithoutNotify(old >= 0 && old < Prestige.Graph ? old : 0);
-            if (IsOpen())
-                return true;
-            var root = new GameObject("WorldRankModal", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-            var ui = root.AddComponent<WorldRankPanel>();
-            live = ui;
-            ui.Build(dropdown.captionText);
-            return true;
+            return Open(manager);
         }
         catch (Exception e)
         {
@@ -104,6 +98,28 @@ public sealed partial class WorldRankPanel : MonoBehaviour
         }
     }
 
+    public static bool Open(StatsManager manager)
+    {
+        if (IsOpen()) return true;
+        if (manager == null || Map.grid == null || Session.Instance == null)
+            return false;
+        try
+        {
+            var menuField = typeof(StatsManager).GetField("dropdown", BindingFlags.Instance | BindingFlags.NonPublic);
+            var menu = menuField == null ? null : menuField.GetValue(manager) as TMP_Dropdown;
+            if (menu == null || menu.captionText == null) return false;
+            var root = new GameObject("WorldRankModal", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            live = root.AddComponent<WorldRankPanel>();
+            live.Build(menu.captionText);
+            return true;
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("WorldRank UI could not open: " + e);
+            if (live != null) live.ClosePanel();
+            return false;
+        }
+    }
     void ChangeFilter(int value)
     {
         filter = value;

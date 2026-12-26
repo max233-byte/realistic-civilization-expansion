@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -297,6 +297,7 @@ public static class NationCard
 
     public static void Draw(Inputs inputs, MapUtils.ClickTarget target)
     {
+        if (Event.current.type == EventType.Repaint) WorldRankShortcut.Ensure();
         var keyboard = Keyboard.current;
         if (keyboard != null && keyboard.pKey.wasPressedThisFrame && lastToggle != Time.frameCount)
         {

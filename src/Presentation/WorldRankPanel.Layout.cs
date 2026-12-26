@@ -48,7 +48,7 @@ public sealed partial class WorldRankPanel
         return t;
     }
 
-    static Sprite Frame()
+    internal static Sprite Frame()
     {
         if (frameSprite != null)
             return frameSprite;
